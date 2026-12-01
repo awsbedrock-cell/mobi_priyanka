@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Shopping cart</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F6F6F3}
+a{color:#0F5E56;text-decoration:none}a:hover{color:#0A403B}
+button,input{font-family:inherit}
+</style>
+</helmet>
+<div style="font-family: Inter, system-ui, sans-serif; color: #14161A; background: #F6F6F3; min-height: 100vh">
+<header style="background: #FFF; border-bottom: 1px solid #E4E4DE"><div style="max-width: 1320px; margin: 0 auto; padding: 16px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap"><a href="Main.dc.html" style="font-family: 'Space Grotesk', sans-serif; font-size: 24px; font-weight: 700; color: #14161A">stockroom<span style="color: #0F766E">.</span></a>
+<ol aria-label="Checkout progress" style="list-style: none; margin: 0; padding: 0; display: flex; gap: 8px; font-size: 13px; font-weight: 600; flex-wrap: wrap"><li style="background: #14161A; color: #FFF; padding: 8px 14px; border-radius: 999px">1 Cart</li><li style="background: #ECECE6; color: #4A4D55; padding: 8px 14px; border-radius: 999px">2 Address</li><li style="background: #ECECE6; color: #4A4D55; padding: 8px 14px; border-radius: 999px">3 Payment</li><li style="background: #ECECE6; color: #4A4D55; padding: 8px 14px; border-radius: 999px">4 Confirm</li></ol></div></header>
+
+<main style="max-width: 1320px; margin: 0 auto; padding: 32px 24px">
+<h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 40px; letter-spacing: -1px">Your cart <span style="color: #5B5E66; font-weight: 500; font-size: 24px">({{count}} items)</span></h1>
+<div role="status" style="margin-top: 16px; background: #FCE9D9; color: #6E2E0B; border-radius: 12px; padding: 14px 16px; font-size: 14px">Stock check: <strong>Pour-over coffee kit</strong> has only 2 left — we’ve reserved them for you for 15 minutes.</div>
+<div style="margin-top: 20px; display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+<section aria-label="Cart items" style="flex: 999 1 560px; min-width: 0; background: #FFF; border: 1px solid #E4E4DE; border-radius: 16px">
+<sc-for list="{{items}}" as="it" hint-placeholder-count="3">
+<div style="display: flex; gap: 18px; padding: 20px; border-bottom: 1px solid #EEEEE8; flex-wrap: wrap">
+<div style="width: 112px; height: 112px; border-radius: 12px; background: {{it.tint}}; flex: none"></div>
+<div style="flex: 1 1 240px; display: flex; flex-direction: column; gap: 6px">
+<a href="Product.dc.html" style="color: #14161A; font-weight: 600; font-size: 16px">{{it.name}}</a>
+<span style="font-size: 13px; color: #5B5E66">{{it.variant}} · SKU {{it.sku}}</span>
+<span style="font-size: 13px; font-weight: 600; color: {{it.stockFg}}">{{it.stock}}</span>
+<div style="display: flex; gap: 16px; margin-top: auto; font-size: 13px; font-weight: 600"><button type="button" style="border: 0; background: transparent; color: #0F5E56; padding: 0; min-height: 36px">Move to favorites</button><button type="button" onClick="{{it.remove}}" style="border: 0; background: transparent; color: #A1350B; padding: 0; min-height: 36px">Remove</button></div>
+</div>
+<div style="display: flex; flex-direction: column; align-items: flex-end; gap: 12px">
+<span style="font-size: 18px; font-weight: 700">{{it.lineTotal}}</span>
+<div style="display: flex; align-items: center; border: 1px solid #D5D5CE; border-radius: 10px"><button type="button" aria-label="Decrease quantity" onClick="{{it.dec}}" style="width: 44px; height: 44px; border: 0; background: transparent; font-size: 18px">−</button><span style="width: 28px; text-align: center; font-weight: 600">{{it.qty}}</span><button type="button" aria-label="Increase quantity" onClick="{{it.inc}}" style="width: 44px; height: 44px; border: 0; background: transparent; font-size: 18px">+</button></div>
+<span style="font-size: 12px; color: #5B5E66">{{it.unit}} each · max {{it.max}}</span>
+</div>
+</div>
+</sc-for>
+<div style="padding: 16px 20px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px"><a href="Category.dc.html" style="font-weight: 600; font-size: 14px">← Continue shopping</a><span style="font-size: 13px; color: #5B5E66">Prices and stock are re-checked at payment.</span></div>
+</section>
+
+<aside aria-label="Order summary" style="flex: 1 1 340px; max-width: 420px; display: flex; flex-direction: column; gap: 16px">
+<div style="background: #FFF; border: 1px solid #E4E4DE; border-radius: 16px; padding: 22px; display: flex; flex-direction: column; gap: 12px; font-size: 15px">
+<h2 style="margin: 0 0 4px; font-family: 'Space Grotesk', sans-serif; font-size: 22px">Order summary</h2>
+<div style="display: flex; justify-content: space-between"><span>Subtotal</span><span>{{subtotal}}</span></div>
+<div style="display: flex; justify-content: space-between"><span>Discount (SAVE10)</span><span style="color: #0B5A50">−{{discount}}</span></div>
+<div style="display: flex; justify-content: space-between"><span>Shipping</span><span>{{shipping}}</span></div>
+<div style="display: flex; justify-content: space-between"><span>Estimated tax</span><span>{{tax}}</span></div>
+<div style="border-top: 1px solid #EEEEE8; padding-top: 12px; display: flex; justify-content: space-between; font-size: 20px; font-weight: 700"><span>Total</span><span>{{total}}</span></div>
+<div style="display: flex; gap: 8px"><label for="coupon" style="position: absolute; left: -9999px">Coupon code</label><input id="coupon" value="SAVE10" style="flex: 1; min-width: 0; height: 44px; border: 1px solid #D5D5CE; border-radius: 10px; padding: 0 12px; font-size: 14px"><button type="button" style="height: 44px; padding: 0 16px; border-radius: 10px; border: 1.5px solid #14161A; background: #FFF; font-weight: 600">Applied</button></div>
+<a href="Checkout.dc.html" style="height: 52px; border-radius: 10px; background: #0F766E; color: #FFF; font-weight: 600; font-size: 16px; display: flex; align-items: center; justify-content: center; margin-top: 4px">Proceed to checkout</a>
+<span style="font-size: 12px; color: #5B5E66; text-align: center">Secure payments · Cards, PayPal, UPI, COD</span>
+</div>
+<div style="background: #E3F1EE; border-radius: 16px; padding: 18px; font-size: 14px; color: #0A403B">You’re {{toFree}} away from free shipping.</div>
+</aside>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1180}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { q: [1, 1, 2], gone: {} }; }
+  renderVals() {
+    const s = this.state;
+    const base = [
+      { name: 'Acoustica Pro ANC headphones', variant: 'Midnight', sku: 'AC-2201', unit: 149, max: 38, stock: 'In stock · ships tomorrow', stockFg: '#0B5A50', tint: '#E6EBF0' },
+      { name: 'Hearth cast-iron Dutch oven', variant: '5.5 qt · Red', sku: 'HR-0412', unit: 89, max: 12, stock: 'In stock · ships in 2 days', stockFg: '#0B5A50', tint: '#F0E6DD' },
+      { name: 'Brew Co. pour-over coffee kit', variant: 'Glass', sku: 'BC-0099', unit: 45, max: 2, stock: 'Only 2 left · reserved 15 min', stockFg: '#A1350B', tint: '#EDE6DC' }
+    ];
+    const money = (n) => '$' + n.toFixed(2);
+    const setQ = (i, v) => { const q = s.q.slice(); q[i] = v; this.setState({ q }); };
+    const items = base.map((b, i) => ({ ...b, i })).filter((b) => !s.gone[b.i]).map((b) => ({
+      ...b, qty: s.q[b.i], unit: money(b.unit), lineTotal: money(b.unit * s.q[b.i]),
+      inc: () => setQ(b.i, Math.min(b.max, s.q[b.i] + 1)), dec: () => setQ(b.i, Math.max(1, s.q[b.i] - 1)),
+      remove: () => this.setState({ gone: { ...s.gone, [b.i]: true } })
+    }));
+    const sub = base.reduce((a, b, i) => a + (s.gone[i] ? 0 : b.unit * s.q[i]), 0);
+    const disc = sub * 0.1, ship = sub - disc >= 500 || sub === 0 ? 0 : 9.99, tax = (sub - disc) * 0.08;
+    return { items, count: items.reduce((a, it) => a + it.qty, 0), subtotal: money(sub), discount: money(disc), shipping: ship ? money(ship) : 'Free', tax: money(tax), total: money(sub - disc + ship + tax), toFree: money(Math.max(0, 500 - (sub - disc))) };
+  }
+}
+</script>
+</body>
+</html>

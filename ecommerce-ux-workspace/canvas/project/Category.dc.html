@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Category listing</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F6F6F3}
+a{color:#0F5E56;text-decoration:none}a:hover{color:#0A403B}
+button,input,select{font-family:inherit}
+</style>
+</helmet>
+<div style="font-family: Inter, system-ui, sans-serif; color: #14161A; background: #F6F6F3; min-height: 100vh">
+<header style="background: #FFF; border-bottom: 1px solid #E4E4DE">
+<div style="max-width: 1320px; margin: 0 auto; padding: 16px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 20px">
+<a href="Main.dc.html" style="font-family: 'Space Grotesk', sans-serif; font-size: 24px; font-weight: 700; color: #14161A">stockroom<span style="color: #0F766E">.</span></a>
+<label for="cq" style="position: absolute; left: -9999px">Search</label>
+<input id="cq" placeholder="Search in Electronics" style="flex: 1 1 320px; height: 44px; border: 1.5px solid #14161A; border-radius: 10px; padding: 0 14px; font-size: 15px">
+<a href="Cart.dc.html" style="background: #0F766E; color: #FFF; padding: 0 18px; height: 44px; display: flex; align-items: center; border-radius: 10px; font-weight: 600; font-size: 14px">Cart · 3</a>
+</div>
+</header>
+
+<main style="max-width: 1320px; margin: 0 auto; padding: 24px">
+<nav aria-label="Breadcrumb" style="font-size: 13px; color: #5B5E66; display: flex; gap: 8px"><a href="Main.dc.html">Home</a><span>/</span><a href="#">Electronics</a><span>/</span><span style="color: #14161A">Audio</span></nav>
+<div style="margin-top: 12px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px">
+<div><h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 40px; letter-spacing: -1px">Audio</h1><p style="margin: 6px 0 0; color: #5B5E66">248 products · stock updated live</p></div>
+<div style="display: flex; gap: 10px; flex-wrap: wrap; align-items: center">
+<label for="sort" style="font-size: 14px; color: #5B5E66">Sort by</label>
+<select id="sort" style="height: 44px; border: 1px solid #D5D5CE; border-radius: 10px; padding: 0 12px; font-size: 14px; background: #FFF"><option>Most relevant</option><option>Price: low to high</option><option>Price: high to low</option><option>Newest</option><option>Top rated</option></select>
+<div role="group" aria-label="View" style="display: flex; border: 1px solid #D5D5CE; border-radius: 10px; overflow: hidden"><button type="button" aria-label="Grid view" aria-pressed="true" style="width: 44px; height: 42px; border: 0; background: #14161A; color: #FFF">▦</button><button type="button" aria-label="List view" aria-pressed="false" style="width: 44px; height: 42px; border: 0; background: #FFF; color: #14161A">☰</button></div>
+</div>
+</div>
+
+<div style="margin-top: 16px; display: flex; flex-wrap: wrap; gap: 8px">
+<span style="display: flex; align-items: center; gap: 6px; background: #14161A; color: #FFF; font-size: 13px; padding: 8px 12px; border-radius: 999px">In stock only <button type="button" aria-label="Remove filter In stock only" style="border: 0; background: transparent; color: #FFF; font-size: 14px; padding: 0 2px">×</button></span>
+<span style="display: flex; align-items: center; gap: 6px; background: #14161A; color: #FFF; font-size: 13px; padding: 8px 12px; border-radius: 999px">Over-ear <button type="button" aria-label="Remove filter Over-ear" style="border: 0; background: transparent; color: #FFF; font-size: 14px; padding: 0 2px">×</button></span>
+<span style="display: flex; align-items: center; gap: 6px; background: #14161A; color: #FFF; font-size: 13px; padding: 8px 12px; border-radius: 999px">$50–$200 <button type="button" aria-label="Remove filter price" style="border: 0; background: transparent; color: #FFF; font-size: 14px; padding: 0 2px">×</button></span>
+<button type="button" style="border: 0; background: transparent; color: #0F5E56; font-weight: 600; font-size: 13px; padding: 8px">Clear all</button>
+</div>
+
+<div style="margin-top: 20px; display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+<aside aria-label="Filters" style="flex: 1 1 260px; max-width: 300px; background: #FFF; border: 1px solid #E4E4DE; border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 22px; font-size: 14px">
+<div style="display: flex; flex-direction: column; gap: 10px"><strong style="font-size: 15px">Availability</strong>
+<label style="display: flex; gap: 10px; align-items: center"><input type="checkbox" checked style="width: 18px; height: 18px; accent-color: #0F766E">In stock (212)</label>
+<label style="display: flex; gap: 10px; align-items: center"><input type="checkbox" style="width: 18px; height: 18px; accent-color: #0F766E">Low stock (19)</label>
+<label style="display: flex; gap: 10px; align-items: center"><input type="checkbox" style="width: 18px; height: 18px; accent-color: #0F766E">Pre-order (11)</label>
+<label style="display: flex; gap: 10px; align-items: center"><input type="checkbox" style="width: 18px; height: 18px; accent-color: #0F766E">Include out of stock</label></div>
+<div style="display: flex; flex-direction: column; gap: 10px"><strong style="font-size: 15px">Type</strong>
+<label style="display: flex; gap: 10px; align-items: center"><input type="checkbox" checked style="width: 18px; height: 18px; accent-color: #0F766E">Over-ear</label>
+<label style="display: flex; gap: 10px; align-items: center"><input type="checkbox" style="width: 18px; height: 18px; accent-color: #0F766E">In-ear / earbuds</label>
+<label style="display: flex; gap: 10px; align-items: center"><input type="checkbox" style="width: 18px; height: 18px; accent-color: #0F766E">Speakers</label>
+<label style="display: flex; gap: 10px; align-items: center"><input type="checkbox" style="width: 18px; height: 18px; accent-color: #0F766E">Soundbars</label></div>
+<div style="display: flex; flex-direction: column; gap: 10px"><strong style="font-size: 15px">Price</strong>
+<div style="display: flex; gap: 8px; align-items: center"><label for="pmin" style="position: absolute; left: -9999px">Min price</label><input id="pmin" value="$50" style="width: 0; flex: 1; height: 40px; border: 1px solid #D5D5CE; border-radius: 8px; padding: 0 10px"><span>–</span><label for="pmax" style="position: absolute; left: -9999px">Max price</label><input id="pmax" value="$200" style="width: 0; flex: 1; height: 40px; border: 1px solid #D5D5CE; border-radius: 8px; padding: 0 10px"></div>
+<div style="height: 4px; background: #E4E4DE; border-radius: 2px; position: relative"><div style="position: absolute; left: 15%; right: 40%; top: 0; bottom: 0; background: #0F766E; border-radius: 2px"></div></div></div>
+<div style="display: flex; flex-direction: column; gap: 10px"><strong style="font-size: 15px">Brand</strong>
+<label style="display: flex; gap: 10px; align-items: center"><input type="checkbox" style="width: 18px; height: 18px; accent-color: #0F766E">Acoustica (42)</label>
+<label style="display: flex; gap: 10px; align-items: center"><input type="checkbox" style="width: 18px; height: 18px; accent-color: #0F766E">Sonar (31)</label>
+<label style="display: flex; gap: 10px; align-items: center"><input type="checkbox" style="width: 18px; height: 18px; accent-color: #0F766E">Wavelab (27)</label>
+<a href="#" style="font-weight: 600">+ 14 more</a></div>
+<div style="display: flex; flex-direction: column; gap: 10px"><strong style="font-size: 15px">Rating</strong>
+<label style="display: flex; gap: 10px; align-items: center"><input type="radio" name="r" style="width: 18px; height: 18px; accent-color: #0F766E">★★★★ &amp; up</label>
+<label style="display: flex; gap: 10px; align-items: center"><input type="radio" name="r" style="width: 18px; height: 18px; accent-color: #0F766E">★★★ &amp; up</label></div>
+<div style="display: flex; flex-direction: column; gap: 10px"><strong style="font-size: 15px">Ships from</strong>
+<label style="display: flex; gap: 10px; align-items: center"><input type="checkbox" checked style="width: 18px; height: 18px; accent-color: #0F766E">Nearest warehouse</label>
+<label style="display: flex; gap: 10px; align-items: center"><input type="checkbox" style="width: 18px; height: 18px; accent-color: #0F766E">Marketplace sellers</label></div>
+<button type="button" style="height: 46px; border: 0; border-radius: 10px; background: #14161A; color: #FFF; font-weight: 600">Apply filters</button>
+</aside>
+
+<section aria-label="Products" style="flex: 999 1 560px; min-width: 0">
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px">
+<sc-for list="{{products}}" as="p" hint-placeholder-count="9">
+<article style="background: #FFF; border: 1px solid #E4E4DE; border-radius: 14px; overflow: hidden; display: flex; flex-direction: column">
+<div style="position: relative; height: 190px; background: {{p.tint}}; display: flex; align-items: center; justify-content: center; color: #5B5E66; font-size: 13px">[PRODUCT IMAGE]
+<span style="position: absolute; top: 10px; left: 10px; font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 999px; background: {{p.sBg}}; color: {{p.sFg}}">{{p.stock}}</span>
+<div style="position: absolute; top: 8px; right: 8px; display: flex; gap: 6px"><button type="button" aria-label="Add to favorites" style="width: 44px; height: 44px; border-radius: 50%; border: 1px solid #E4E4DE; background: #FFF; color: #C2410C">♡</button><button type="button" aria-label="Add to compare" style="width: 44px; height: 44px; border-radius: 50%; border: 1px solid #E4E4DE; background: #FFF; color: #14161A">⇄</button></div>
+</div>
+<div style="padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 6px; flex: 1">
+<a href="Product.dc.html" style="color: #14161A; font-weight: 600; line-height: 1.35">{{p.name}}</a>
+<span style="font-size: 13px; color: #5B5E66">★ {{p.rating}} · {{p.reviews}}</span>
+<span style="font-size: 19px; font-weight: 700">{{p.price}}</span>
+<span style="font-size: 12px; color: #5B5E66">{{p.ship}}</span>
+<button type="button" style="margin-top: auto; height: 44px; border: 0; border-radius: 10px; background: #14161A; color: #FFF; font-weight: 600">Add to cart</button>
+</div>
+</article>
+</sc-for>
+</div>
+<nav aria-label="Pagination" style="margin-top: 28px; display: flex; justify-content: center; gap: 6px; flex-wrap: wrap">
+<a href="#" style="min-width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; border-radius: 10px; border: 1px solid #D5D5CE; color: #14161A">‹</a>
+<a href="#" aria-current="page" style="min-width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; border-radius: 10px; background: #14161A; color: #FFF; font-weight: 600">1</a>
+<a href="#" style="min-width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; border-radius: 10px; border: 1px solid #D5D5CE; color: #14161A">2</a>
+<a href="#" style="min-width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; border-radius: 10px; border: 1px solid #D5D5CE; color: #14161A">3</a>
+<span style="min-width: 44px; height: 44px; display: flex; align-items: center; justify-content: center">…</span>
+<a href="#" style="min-width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; border-radius: 10px; border: 1px solid #D5D5CE; color: #14161A">28</a>
+<a href="#" style="min-width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; border-radius: 10px; border: 1px solid #D5D5CE; color: #14161A">›</a>
+</nav>
+</section>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1720}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const st = { in: ['In stock','#DCF2EC','#0B5A50'], low: ['Low stock · 4','#FCE9D9','#8A3A10'], pre: ['Pre-order','#E3E7F1','#2E3E78'] };
+    const rows = [
+      ['Acoustica Pro ANC over-ear','4.7','1.2k','$149','in','#E6EBF0','Delivery tomorrow'],
+      ['Sonar Studio monitor headphones','4.6','880','$129','in','#ECE7DF','Delivery tomorrow'],
+      ['Wavelab Air wireless over-ear','4.4','430','$89','low','#E5ECE6','Delivery in 2 days'],
+      ['Acoustica Lite foldable','4.2','2.3k','$59','in','#EEE9DB','Delivery tomorrow'],
+      ['Sonar X kids volume-limited','4.5','310','$49','in','#EBE4EE','Delivery in 2 days'],
+      ['Wavelab Pro 2 (next gen)','—','0','$199','pre','#E2E6EE','Ships in [DATE]'],
+      ['Acoustica Travel ANC','4.6','640','$139','low','#EFE5E3','Delivery tomorrow'],
+      ['Sonar Gaming headset 7.1','4.3','1.1k','$99','in','#E4EAE9','Delivery tomorrow'],
+      ['Wavelab Classic wired','4.8','3.0k','$69','in','#ECEAE0','Delivery tomorrow']
+    ];
+    return { products: rows.map(([name,rating,reviews,price,s,tint,ship]) => ({ name, rating, reviews, price, tint, ship, stock: st[s][0], sBg: st[s][1], sFg: st[s][2] })) };
+  }
+}
+</script>
+</body>
+</html>

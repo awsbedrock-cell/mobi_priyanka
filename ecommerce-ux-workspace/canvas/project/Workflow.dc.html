@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Workflow builder</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F3F4F6}
+a{color:#0F5E56;text-decoration:none}a:hover{color:#0A403B}
+button,input,select,textarea{font-family:inherit}
+</style>
+</helmet>
+<div style="font-family: Inter, system-ui, sans-serif; color: #111318; background: #F3F4F6; min-height: 100vh; display: flex; flex-direction: column">
+<header style="background: #0E1116; color: #FFF; padding: 10px 20px; display: flex; flex-wrap: wrap; gap: 14px; align-items: center">
+<a href="AdminDashboard.dc.html" style="color: #C9CDD6; font-size: 14px">← Workflows</a>
+<label for="wfn" style="position: absolute; left: -9999px">Workflow name</label><input id="wfn" value="Low stock → Purchase order → WhatsApp supplier" style="flex: 1 1 320px; height: 40px; background: #1A1F28; border: 1px solid #2C3340; border-radius: 8px; color: #FFF; padding: 0 12px; font-size: 15px; font-weight: 600">
+<span style="font-size: 12px; font-weight: 600; background: #1F3D37; color: #7EE6D3; padding: 5px 10px; border-radius: 999px">Active · v12</span>
+<div role="tablist" aria-label="Workflow sections" style="display: flex; gap: 2px; background: #1A1F28; padding: 3px; border-radius: 9px">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="4"><button type="button" role="tab" aria-selected="{{t.on}}" onClick="{{t.pick}}" style="height: 36px; padding: 0 14px; border: 0; border-radius: 7px; font-size: 13px; font-weight: 600; background: {{t.bg}}; color: {{t.fg}}">{{t.label}}</button></sc-for>
+</div>
+<button type="button" onClick="{{testRun}}" style="height: 40px; padding: 0 14px; border-radius: 8px; border: 1px solid #3A4150; background: transparent; color: #FFF; font-weight: 600; font-size: 13px">▶ Test run</button>
+<button type="button" style="height: 40px; padding: 0 16px; border-radius: 8px; border: 0; background: #2DD4BF; color: #08302B; font-weight: 700; font-size: 13px">Publish</button>
+</header>
+
+<sc-if value="{{isEditor}}" hint-placeholder-val="{{ true }}">
+<div style="flex: 1; display: flex; flex-wrap: wrap; min-height: 880px">
+<aside aria-label="Node library" style="flex: 1 1 230px; max-width: 250px; background: #FFF; border-right: 1px solid #E3E5EA; padding: 16px; display: flex; flex-direction: column; gap: 14px; box-sizing: border-box">
+<label for="ns" style="position: absolute; left: -9999px">Search nodes</label><input id="ns" placeholder="Search nodes" style="height: 38px; border: 1px solid #D7DAE0; border-radius: 8px; padding: 0 10px; font-size: 13px">
+<sc-for list="{{palette}}" as="g" hint-placeholder-count="4"><div style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 11px; font-weight: 700; color: #5A6070; text-transform: uppercase; letter-spacing: 0.8px">{{g.group}}</span>
+<sc-for list="{{g.items}}" as="it" hint-placeholder-count="3"><button type="button" onClick="{{it.add}}" title="Click or drag onto the canvas" style="display: flex; align-items: center; gap: 10px; text-align: left; height: 40px; padding: 0 10px; border-radius: 8px; border: 1px solid #E3E5EA; background: #FFF; font-size: 13px; font-weight: 500; color: #111318; cursor: grab"><span style="width: 22px; height: 22px; border-radius: 6px; background: {{it.c}}; color: #FFF; font-size: 11px; font-weight: 700; display: flex; align-items: center; justify-content: center">{{it.ic}}</span>{{it.label}}</button></sc-for></div></sc-for>
+</aside>
+
+<section aria-label="Workflow canvas" onMouseMove="{{move}}" onMouseUp="{{up}}" onMouseLeave="{{up}}" style="flex: 999 1 520px; min-width: 0; position: relative; overflow: hidden; background-color: #F7F8FA; background-image: radial-gradient(#D3D7DE 1px, transparent 1px); background-size: 20px 20px; min-height: 880px">
+<div style="position: absolute; top: 14px; left: 14px; right: 14px; display: flex; justify-content: space-between; gap: 8px; z-index: 3; flex-wrap: wrap">
+<span style="background: #FFF; border: 1px solid #E3E5EA; border-radius: 8px; padding: 8px 12px; font-size: 12px; color: #5A6070">Drag nodes to move · double-click a node to configure · drag from ● to connect</span>
+<div style="display: flex; gap: 4px; background: #FFF; border: 1px solid #E3E5EA; border-radius: 8px; padding: 3px"><button type="button" aria-label="Zoom out" style="width: 32px; height: 32px; border: 0; background: transparent; font-size: 16px">−</button><span style="font-size: 12px; align-self: center; width: 40px; text-align: center">100%</span><button type="button" aria-label="Zoom in" style="width: 32px; height: 32px; border: 0; background: transparent; font-size: 16px">+</button><button type="button" aria-label="Fit to screen" style="width: 32px; height: 32px; border: 0; background: transparent; font-size: 14px">⤢</button><button type="button" aria-label="Auto layout" style="height: 32px; border: 0; background: transparent; font-size: 12px; font-weight: 600; padding: 0 8px">Tidy</button></div>
+</div>
+<svg width="100%" height="100%" style="position: absolute; inset: 0; z-index: 1" aria-hidden="true">
+<sc-for list="{{edges}}" as="e" hint-placeholder-count="5"><path d="{{e.d}}" fill="none" stroke="{{e.c}}" stroke-width="2"></path></sc-for>
+</svg>
+<sc-for list="{{edges}}" as="e" hint-placeholder-count="5"><sc-if value="{{e.label}}" hint-placeholder-val="{{ false }}"><span style="position: absolute; z-index: 2; left: {{e.lx}}; top: {{e.ly}}; transform: translate(-50%, -50%); font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 999px; background: {{e.lbg}}; color: {{e.lfg}}">{{e.label}}</span></sc-if></sc-for>
+<sc-for list="{{nodes}}" as="n" hint-placeholder-count="6">
+<div onMouseDown="{{n.down}}" onDoubleClick="{{n.open}}" style="position: absolute; z-index: 2; left: {{n.x}}; top: {{n.y}}; width: 230px; background: #FFF; border-radius: 12px; border: {{n.border}}; box-shadow: {{n.shadow}}; cursor: move; user-select: none">
+<div style="display: flex; gap: 10px; align-items: center; padding: 12px 12px 10px"><span style="width: 32px; height: 32px; border-radius: 8px; background: {{n.c}}; color: #FFF; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex: none">{{n.ic}}</span><span style="flex: 1; min-width: 0"><span style="display: block; font-size: 11px; font-weight: 600; color: #5A6070; text-transform: uppercase; letter-spacing: 0.5px">{{n.kind}}</span><strong style="display: block; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{n.title}}</strong></span><span style="width: 8px; height: 8px; border-radius: 50%; background: {{n.statusC}}"></span></div>
+<div style="padding: 0 12px 12px; font-size: 12px; color: #5A6070; font-family: 'JetBrains Mono', monospace; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{n.sub}}</div>
+<span style="position: absolute; left: 50%; top: -6px; margin-left: -6px; width: 12px; height: 12px; border-radius: 50%; background: #FFF; border: 2px solid #9AA0AE"></span>
+<span style="position: absolute; left: 50%; bottom: -6px; margin-left: -6px; width: 12px; height: 12px; border-radius: 50%; background: #FFF; border: 2px solid #0F766E"></span>
+</div>
+</sc-for>
+<div style="position: absolute; z-index: 3; left: 14px; right: 14px; bottom: 14px; background: #FFF; border: 1px solid #E3E5EA; border-radius: 10px; padding: 10px 14px; font-size: 12px; display: flex; flex-wrap: wrap; gap: 14px; align-items: center">
+<strong style="font-size: 13px">Last run</strong><span role="status" style="color: {{runC}}; font-weight: 600">{{runText}}</span><span style="color: #5A6070">Trigger: schedule · 6 steps · 2.4 s</span><a href="#" style="margin-left: auto; font-weight: 600">View execution log</a>
+</div>
+</section>
+
+<sc-if value="{{panelOpen}}" hint-placeholder-val="{{ true }}">
+<aside aria-label="Node configuration" style="flex: 1 1 340px; max-width: 380px; background: #FFF; border-left: 1px solid #E3E5EA; display: flex; flex-direction: column; box-sizing: border-box">
+<div style="padding: 16px 18px; border-bottom: 1px solid #EEF0F3; display: flex; gap: 10px; align-items: center"><span style="width: 36px; height: 36px; border-radius: 9px; background: {{sel.c}}; color: #FFF; font-weight: 700; font-size: 13px; display: flex; align-items: center; justify-content: center">{{sel.ic}}</span><span style="flex: 1"><span style="display: block; font-size: 11px; font-weight: 600; color: #5A6070; text-transform: uppercase">{{sel.kind}}</span><strong style="font-size: 16px">{{sel.title}}</strong></span><button type="button" aria-label="Close configuration" onClick="{{close}}" style="width: 36px; height: 36px; border: 0; background: transparent; font-size: 18px">×</button></div>
+<div role="tablist" aria-label="Node settings" style="display: flex; gap: 2px; padding: 0 12px; border-bottom: 1px solid #EEF0F3"><sc-for list="{{ptabs}}" as="p" hint-placeholder-count="3"><button type="button" role="tab" aria-selected="{{p.on}}" onClick="{{p.pick}}" style="border: 0; background: transparent; padding: 12px 10px; font-size: 13px; font-weight: 600; color: {{p.fg}}; border-bottom: 2px solid {{p.line}}; margin-bottom: -1px">{{p.label}}</button></sc-for></div>
+<div style="padding: 16px 18px; display: flex; flex-direction: column; gap: 14px; flex: 1">
+<sc-for list="{{cfg}}" as="f" hint-placeholder-count="4">
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600">{{f.label}}
+<sc-if value="{{f.area}}" hint-placeholder-val="{{ false }}"><textarea rows="5" style="border: 1px solid #D7DAE0; border-radius: 8px; padding: 10px; font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 1.5; resize: vertical; font-weight: 400">{{f.value}}</textarea></sc-if>
+<sc-if value="{{f.line}}" hint-placeholder-val="{{ true }}"><input value="{{f.value}}" style="height: 40px; border: 1px solid #D7DAE0; border-radius: 8px; padding: 0 10px; font-size: 14px; font-weight: 400"></sc-if>
+<sc-if value="{{f.hint}}" hint-placeholder-val="{{ false }}"><span style="font-size: 12px; font-weight: 400; color: #5A6070">{{f.hint}}</span></sc-if>
+</label>
+</sc-for>
+<div style="background: #F7F8FA; border-radius: 10px; padding: 12px; font-size: 12px; color: #3A404D"><strong style="display: block; margin-bottom: 6px">Available variables</strong><span style="font-family: 'JetBrains Mono', monospace; line-height: 1.8">{{vars}}</span></div>
+<label style="display: flex; gap: 8px; align-items: center; font-size: 13px"><input type="checkbox" checked style="accent-color: #0F766E; width: 16px; height: 16px">Retry on failure (3×, exponential back-off)</label>
+<label style="display: flex; gap: 8px; align-items: center; font-size: 13px"><input type="checkbox" style="accent-color: #0F766E; width: 16px; height: 16px">Continue workflow if this step fails</label>
+</div>
+<div style="padding: 14px 18px; border-top: 1px solid #EEF0F3; display: flex; gap: 8px"><button type="button" style="flex: 1; height: 42px; border-radius: 8px; border: 1px solid #D7DAE0; background: #FFF; font-weight: 600">Test step</button><button type="button" onClick="{{close}}" style="flex: 1; height: 42px; border-radius: 8px; border: 0; background: #0F766E; color: #FFF; font-weight: 600">Save</button></div>
+</aside>
+</sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{isSched}}" hint-placeholder-val="{{ false }}">
+<main style="padding: 28px; display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
+<section aria-labelledby="sc-h" style="flex: 999 1 560px; min-width: 0; background: #FFF; border: 1px solid #E3E5EA; border-radius: 14px; padding: 20px">
+<div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px"><h1 id="sc-h" style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 24px">Schedules</h1><button type="button" style="height: 40px; padding: 0 14px; border-radius: 8px; border: 0; background: #111318; color: #FFF; font-weight: 600; font-size: 13px">+ New schedule</button></div>
+<div style="overflow-x: auto; margin-top: 14px"><table style="width: 100%; min-width: 620px; border-collapse: collapse; font-size: 14px"><thead><tr style="text-align: left; font-size: 12px; color: #5A6070"><th style="padding: 10px 8px; font-weight: 600">Workflow</th><th style="padding: 10px 8px; font-weight: 600">Runs</th><th style="padding: 10px 8px; font-weight: 600">Cron</th><th style="padding: 10px 8px; font-weight: 600">Next run</th><th style="padding: 10px 8px; font-weight: 600">Enabled</th></tr></thead>
+<tbody><sc-for list="{{scheds}}" as="r" hint-placeholder-count="5"><tr style="border-top: 1px solid #F0F1F4"><td style="padding: 12px 8px; font-weight: 600">{{r.name}}</td><td style="padding: 12px 8px">{{r.human}}</td><td style="padding: 12px 8px; font-family: 'JetBrains Mono', monospace; font-size: 12px">{{r.cron}}</td><td style="padding: 12px 8px; color: #5A6070">{{r.next}}</td><td style="padding: 12px 8px"><span style="display: inline-flex; width: 40px; height: 22px; border-radius: 11px; background: {{r.bg}}; padding: 2px; box-sizing: border-box; justify-content: {{r.j}}"><span style="width: 18px; height: 18px; border-radius: 50%; background: #FFF"></span></span></td></tr></sc-for></tbody></table></div>
+</section>
+<aside style="flex: 1 1 340px; max-width: 400px; background: #FFF; border: 1px solid #E3E5EA; border-radius: 14px; padding: 20px; display: flex; flex-direction: column; gap: 12px; font-size: 13px">
+<h2 style="margin: 0; font-size: 16px">Schedule editor</h2>
+<label style="display: flex; flex-direction: column; gap: 6px; font-weight: 600">Frequency<select style="height: 40px; border: 1px solid #D7DAE0; border-radius: 8px; padding: 0 10px; font-size: 14px; background: #FFF"><option>Daily</option><option>Hourly</option><option>Weekly</option><option>Monthly</option><option>Custom cron</option></select></label>
+<div style="display: flex; gap: 10px"><label style="flex: 1; display: flex; flex-direction: column; gap: 6px; font-weight: 600">Time<input value="02:00" style="height: 40px; border: 1px solid #D7DAE0; border-radius: 8px; padding: 0 10px; font-size: 14px; min-width: 0"></label><label style="flex: 1; display: flex; flex-direction: column; gap: 6px; font-weight: 600">Timezone<select style="height: 40px; border: 1px solid #D7DAE0; border-radius: 8px; padding: 0 10px; font-size: 14px; background: #FFF; min-width: 0"><option>America/New_York</option><option>UTC</option><option>Asia/Kolkata</option></select></label></div>
+<fieldset style="border: 0; padding: 0; margin: 0"><legend style="font-weight: 600; margin-bottom: 6px">Days</legend><div style="display: flex; gap: 6px; flex-wrap: wrap"><sc-for list="{{days}}" as="d" hint-placeholder-count="7"><span style="width: 36px; height: 36px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-weight: 600; background: {{d.bg}}; color: {{d.fg}}">{{d.l}}</span></sc-for></div></fieldset>
+<span style="font-family: 'JetBrains Mono', monospace; background: #F7F8FA; padding: 10px; border-radius: 8px">0 2 * * 1-6</span>
+<span style="color: #5A6070">Skips if previous run is still in progress. Missed runs (downtime) catch up once.</span>
+<button type="button" style="height: 42px; border-radius: 8px; border: 0; background: #0F766E; color: #FFF; font-weight: 600">Save schedule</button>
+</aside>
+</main>
+</sc-if>
+
+<sc-if value="{{isWa}}" hint-placeholder-val="{{ false }}">
+<main style="padding: 28px; display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
+<div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+<section style="background: #FFF; border: 1px solid #E3E5EA; border-radius: 14px; padding: 20px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center">
+<span style="width: 48px; height: 48px; border-radius: 12px; background: #128C4A; color: #FFF; font-weight: 700; display: flex; align-items: center; justify-content: center">WA</span>
+<div style="flex: 1 1 260px"><h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 22px">WhatsApp Business (Cloud API)</h1><span style="font-size: 13px; color: #5A6070">Connected · [BUSINESS NUMBER] · Phone number ID [ID] · Quality: High</span></div>
+<button type="button" style="height: 40px; padding: 0 14px; border-radius: 8px; border: 1px solid #D7DAE0; background: #FFF; font-weight: 600; font-size: 13px">Manage connection</button>
+</section>
+<section aria-labelledby="wt-h" style="background: #FFF; border: 1px solid #E3E5EA; border-radius: 14px; padding: 20px">
+<div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px"><h2 id="wt-h" style="margin: 0; font-size: 18px">Message templates</h2><button type="button" style="height: 40px; padding: 0 14px; border-radius: 8px; border: 0; background: #111318; color: #FFF; font-weight: 600; font-size: 13px">+ New template</button></div>
+<div style="margin-top: 12px; display: flex; flex-direction: column">
+<sc-for list="{{wa}}" as="w" hint-placeholder-count="5"><div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center; padding: 12px 0; border-top: 1px solid #F0F1F4; font-size: 14px"><span style="flex: 1 1 220px"><strong style="font-family: 'JetBrains Mono', monospace; font-size: 13px">{{w.name}}</strong><span style="display: block; font-size: 12px; color: #5A6070">{{w.cat}} · {{w.lang}} · used in {{w.used}}</span></span><span style="font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 999px; background: {{w.bg}}; color: {{w.fg}}">{{w.status}}</span></div></sc-for>
+</div>
+</section>
+</div>
+<aside aria-label="Template preview" style="flex: 1 1 320px; max-width: 360px; background: #E9E2D8; border-radius: 18px; padding: 18px; display: flex; flex-direction: column; gap: 10px">
+<span style="font-size: 12px; font-weight: 700; color: #5A4A35; text-transform: uppercase; letter-spacing: 0.6px">Preview · supplier_reorder_request</span>
+<div style="background: #FFF; border-radius: 10px; padding: 12px 14px; font-size: 14px; line-height: 1.5; max-width: 290px">Hello <strong>{{one}}</strong>, we’d like to reorder <strong>{{two}}</strong> × <strong>{{three}}</strong> (PO {{four}}). Please confirm delivery date.<span style="display: block; text-align: right; font-size: 11px; color: #6B6E76; margin-top: 4px">02:00 ✓✓</span></div>
+<div style="display: flex; flex-direction: column; gap: 6px; max-width: 290px"><span style="background: #FFF; border-radius: 10px; padding: 10px; text-align: center; color: #0B6B8F; font-weight: 600; font-size: 14px">Confirm order</span><span style="background: #FFF; border-radius: 10px; padding: 10px; text-align: center; color: #0B6B8F; font-weight: 600; font-size: 14px">Propose new date</span></div>
+<span style="font-size: 12px; color: #5A4A35">Replies route back to the workflow as a “WhatsApp reply received” trigger.</span>
+</aside>
+</main>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+  constructor(p){
+    super(p);
+    this.state = { tab: 0, sel: 'n2', panel: true, ptab: 0, ran: false, extra: 0, pos: {
+      n1: [60, 70], n2: [60, 210], n3: [60, 350], n4: [360, 350], n5: [360, 500], n6: [60, 520]
+    } };
+    this.drag = null;
+  }
+  renderVals() {
+    const s = this.state;
+    const C = { trig: '#6D28D9', db: '#1D4ED8', logic: '#B45309', act: '#0F766E', wa: '#128C4A', msg: '#BE185D' };
+    const base = {
+      n1: { kind: 'Trigger', title: 'Schedule', sub: 'Daily 02:00 · Mon–Sat', c: C.trig, ic: 'SC', vars: '{{now}} {{run_id}}',
+        cfg: [['Frequency','Daily',0],['Time & timezone','02:00 · America/New_York',0],['Cron expression','0 2 * * 1-6',0,'Manage all schedules in the Schedules tab']] },
+      n2: { kind: 'PostgreSQL', title: 'Find low-stock SKUs', sub: 'SELECT … WHERE available < rop', c: C.db, ic: 'PG', vars: '{{trigger.now}} {{env.WAREHOUSE}}',
+        cfg: [['Connection','postgres-primary (read replica)',0],['Query',"SELECT sku, warehouse_id, on_hand - reserved AS available, reorder_point, supplier_id\nFROM inventory_items\nWHERE on_hand - reserved < reorder_point\n  AND warehouse_id = $1;",1],['Parameters','$1 = {{env.WAREHOUSE}}',0],['Output','rows[] → each item runs the next steps',0,'Returned 4 rows in last test (38 ms)']] },
+      n3: { kind: 'Condition', title: 'Has preferred supplier?', sub: 'item.supplier_id is not empty', c: C.logic, ic: 'IF', vars: '{{item.sku}} {{item.available}} {{item.supplier_id}}',
+        cfg: [['Field','{{item.supplier_id}}',0],['Operator','is not empty',0],['Then / Else','Yes → Create PO · No → Email buyer',0]] },
+      n4: { kind: 'Connector · ERP', title: 'Create purchase order', sub: 'POST /purchase-orders', c: C.act, ic: 'PO', vars: '{{item.sku}} {{item.reorder_point}} {{supplier.email}}',
+        cfg: [['Connector','Acme ERP (OAuth 2.0)',0],['Data mapping',"supplier_id   ← {{item.supplier_id}}\nsku           ← {{item.sku}}\nquantity      ← {{item.reorder_point}} * 2 - {{item.available}}\nwarehouse     ← {{item.warehouse_id}}",1,'Edit full mapping in Connectors → Data mapping']] },
+      n5: { kind: 'WhatsApp', title: 'Message supplier', sub: 'template: supplier_reorder_request', c: C.wa, ic: 'WA', vars: '{{supplier.phone}} {{po.number}} {{item.sku}}',
+        cfg: [['Business number','[BUSINESS NUMBER]',0],['Recipient','{{supplier.phone}}',0],['Template','supplier_reorder_request (approved)',0],['Variables',"{{1}} = {{supplier.name}}\n{{2}} = {{po.quantity}}\n{{3}} = {{item.sku}}\n{{4}} = {{po.number}}",1]] },
+      n6: { kind: 'Email', title: 'Notify buyer', sub: 'to: purchasing@[DOMAIN]', c: C.msg, ic: '@', vars: '{{item.sku}} {{item.available}}',
+        cfg: [['To','purchasing@[DOMAIN]',0],['Subject','No supplier for {{item.sku}}',0]] }
+    };
+    for (let k = 0; k < s.extra; k++) base['x' + k] = { kind: 'HTTP request', title: 'New step ' + (k + 1), sub: 'Double-click to configure', c: '#374151', ic: 'API', vars: '{{previous.output}}', cfg: [['Method','POST',0],['URL','https://',0]] };
+    const W = 230, H = 78;
+    const pos = (id) => s.pos[id] || [380 + (parseInt(id.slice(1)) || 0) * 30, 90 + (parseInt(id.slice(1)) || 0) * 30];
+    const nodes = Object.keys(base).map((id) => {
+      const b = base[id], p = pos(id), on = id === s.sel;
+      return { ...b, x: p[0] + 'px', y: p[1] + 'px', border: on ? '2px solid #0F766E' : '1px solid #DADDE3', shadow: on ? '0 6px 20px rgba(15,118,110,0.18)' : '0 1px 3px rgba(17,19,24,0.06)', statusC: s.ran ? '#0F9F7A' : '#C9CDD6',
+        down: (e) => { this.drag = { id, sx: e.clientX, sy: e.clientY, ox: p[0], oy: p[1] }; this.setState({ sel: id }); },
+        open: () => this.setState({ sel: id, panel: true, ptab: 0 }) };
+    });
+    const links = [['n1','n2'],['n2','n3'],['n3','n4','Yes'],['n4','n5'],['n3','n6','No']];
+    const edges = links.map(([a, b, label]) => {
+      const pa = pos(a), pb = pos(b);
+      const x1 = pa[0] + W / 2, y1 = pa[1] + H, x2 = pb[0] + W / 2, y2 = pb[1];
+      const my = (y1 + y2) / 2;
+      const d = 'M' + x1 + ',' + y1 + ' C' + x1 + ',' + (my + 20) + ' ' + x2 + ',' + (my - 20) + ' ' + x2 + ',' + y2;
+      return { d, c: label === 'No' ? '#B45309' : '#0F766E', label: label || '', lx: ((x1 + x2) / 2) + 'px', ly: my + 'px', lbg: label === 'No' ? '#FCE9D9' : '#DCF2EC', lfg: label === 'No' ? '#8A3A10' : '#0B5A50' };
+    });
+    const sb = base[s.sel] || base.n2;
+    const cfg = s.ptab === 0 ? sb.cfg.map(([label, value, area, hint]) => ({ label, value, area: !!area, line: !area, hint: hint || '' }))
+      : s.ptab === 1 ? [{ label: 'Input sample (JSON)', value: '{\n  "sku": "BC-0099",\n  "available": 2,\n  "reorder_point": 10\n}', area: true, line: false, hint: '' }]
+      : [{ label: 'Step name', value: sb.title, area: false, line: true, hint: '' }, { label: 'Timeout (seconds)', value: '30', area: false, line: true, hint: '' }];
+    const ptabs = ['Parameters','Test data','Settings'].map((label, i) => ({ label, on: i === s.ptab, fg: i === s.ptab ? '#111318' : '#5A6070', line: i === s.ptab ? '#0F766E' : 'transparent', pick: () => this.setState({ ptab: i }) }));
+    const tabs = ['Editor','Schedules','WhatsApp','Run history'].map((label, i) => ({ label, on: i === s.tab, bg: i === s.tab ? '#FFFFFF' : 'transparent', fg: i === s.tab ? '#111318' : '#C9CDD6', pick: () => this.setState({ tab: i }) }));
+    const add = () => this.setState({ extra: s.extra + 1 });
+    const palette = [
+      ['Triggers', [['Schedule','SC',C.trig],['Webhook received','WH',C.trig],['Table row changed','TB',C.trig],['Order paid','$',C.trig]]],
+      ['Data', [['PostgreSQL query','PG',C.db],['Update inventory','INV',C.db],['Data mapper','MAP',C.db]]],
+      ['Logic', [['Condition','IF',C.logic],['Loop over items','LP',C.logic],['Delay / wait','WT',C.logic]]],
+      ['Actions', [['HTTP request','API','#374151'],['Send WhatsApp','WA',C.wa],['Send email','@',C.msg],['Create PO (ERP)','PO',C.act]]]
+    ].map(([group, items]) => ({ group, items: items.map(([label, ic, c]) => ({ label, ic, c, add })) }));
+    const scheds = [['Low stock → PO → WhatsApp','Daily 02:00, Mon–Sat','0 2 * * 1-6','Tomorrow 02:00',1],['Nightly PostgreSQL export','Daily 01:30','30 1 * * *','Tonight 01:30',1],['Abandoned cart reminder','Every hour','0 * * * *','In 47 min',1],['Weekly stock valuation report','Mondays 08:00','0 8 * * 1','Mon, Nov 30',1],['Price sync from supplier feed','Every 6 hours','0 */6 * * *','Paused',0]].map(([name,human,cron,next,on]) => ({ name, human, cron, next, bg: on ? '#0F766E' : '#C9CDD6', j: on ? 'flex-end' : 'flex-start' }));
+    const days = ['M','T','W','T','F','S','S'].map((l, i) => ({ l, bg: i < 6 ? '#0F766E' : '#EEF0F3', fg: i < 6 ? '#FFFFFF' : '#5A6070' }));
+    const WS = { a: ['Approved','#DCF2EC','#0B5A50'], p: ['In review','#FCE9D9','#8A3A10'], r: ['Rejected','#F9DEDA','#8E1F12'] };
+    const wa = [['supplier_reorder_request','Utility','en','2 workflows','a'],['order_shipped','Utility','en, hi','Order paid flow','a'],['back_in_stock','Marketing','en','Wishlist alerts','a'],['abandoned_cart_v2','Marketing','en','Abandoned cart','r'],['delivery_otp','Authentication','en','Checkout','p']].map(([name,cat,lang,used,k]) => ({ name, cat, lang, used, status: WS[k][0], bg: WS[k][1], fg: WS[k][2] }));
+    return {
+      tabs, isEditor: s.tab === 0 || s.tab === 3, isSched: s.tab === 1, isWa: s.tab === 2,
+      palette, nodes, edges, panelOpen: s.panel, sel: sb, cfg, ptabs, vars: sb.vars, scheds, days, wa,
+      one: '{{1}}', two: '{{2}}', three: '{{3}}', four: '{{4}}',
+      runText: s.ran ? 'Succeeded · 4 items processed · 3 POs created · 3 WhatsApp sent · 1 email' : 'Today 02:00 · Succeeded',
+      runC: '#0B6B4F',
+      testRun: () => this.setState({ ran: true, tab: 0 }),
+      close: () => this.setState({ panel: false }),
+      move: (e) => { const d = this.drag; if (!d) return; this.setState({ pos: { ...this.state.pos, [d.id]: [Math.max(0, d.ox + e.clientX - d.sx), Math.max(50, d.oy + e.clientY - d.sy)] } }); },
+      up: () => { this.drag = null; }
+    };
+  }
+}
+</script>
+</body>
+</html>

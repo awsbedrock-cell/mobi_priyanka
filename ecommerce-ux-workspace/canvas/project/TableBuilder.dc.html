@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Dynamic table and template builder</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F3F4F6}
+a{color:#0F5E56;text-decoration:none}a:hover{color:#0A403B}
+button,input,select{font-family:inherit}
+</style>
+</helmet>
+<div style="font-family: Inter, system-ui, sans-serif; color: #111318; background: #F3F4F6; min-height: 100vh; display: flex; flex-wrap: wrap">
+<nav aria-label="Admin" style="flex: 1 1 240px; max-width: 256px; background: #0E1116; color: #C9CDD6; padding: 20px 14px; display: flex; flex-direction: column; gap: 2px; box-sizing: border-box">
+<span style="font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 700; color: #FFF; padding: 4px 10px 20px">stockroom<span style="color: #2DD4BF">.</span> <span style="font-size: 12px; font-weight: 500; color: #8A90A0">admin</span></span>
+<sc-for list="{{nav}}" as="n" hint-placeholder-count="10"><a href="{{n.href}}" aria-current="{{n.cur}}" style="padding: 11px 12px; border-radius: 8px; font-size: 14px; font-weight: 500; color: {{n.fg}}; background: {{n.bg}}">{{n.label}}</a></sc-for>
+</nav>
+<div style="flex: 999 1 560px; min-width: 0">
+<main style="padding: 28px; display: flex; flex-direction: column; gap: 18px">
+<div style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 12px">
+<div><h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 30px">New table</h1><p style="margin: 4px 0 0; color: #5A6070; font-size: 14px">Start from a template or define fields. Tables become collections, forms and workflow data sources.</p></div>
+<div style="display: flex; gap: 8px"><button type="button" style="height: 42px; padding: 0 14px; border-radius: 10px; border: 1px solid #D7DAE0; background: #FFF; font-weight: 600; font-size: 14px">Save as template</button><button type="button" style="height: 42px; padding: 0 16px; border-radius: 10px; border: 0; background: #0F766E; color: #FFF; font-weight: 600; font-size: 14px">Create table</button></div>
+</div>
+
+<section aria-labelledby="tpl-h"><h2 id="tpl-h" style="margin: 0 0 10px; font-size: 14px; color: #5A6070; text-transform: uppercase; letter-spacing: 0.6px">1 · Choose a template</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px">
+<sc-for list="{{tpls}}" as="t" hint-placeholder-count="5"><button type="button" aria-pressed="{{t.on}}" onClick="{{t.pick}}" style="text-align: left; padding: 16px; border-radius: 12px; background: #FFF; border: {{t.border}}; display: flex; flex-direction: column; gap: 4px; color: #111318"><strong style="font-size: 15px">{{t.name}}</strong><span style="font-size: 13px; color: #5A6070">{{t.desc}}</span></button></sc-for>
+</div></section>
+
+<div style="display: flex; flex-wrap: wrap; gap: 18px; align-items: flex-start">
+<section aria-labelledby="sch-h" style="flex: 3 1 560px; min-width: 0; background: #FFF; border: 1px solid #E3E5EA; border-radius: 14px; padding: 18px">
+<div style="display: flex; gap: 12px; flex-wrap: wrap; align-items: flex-end"><label style="flex: 1 1 220px; display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600">Table name<input value="{{tableName}}" style="height: 42px; border: 1px solid #D7DAE0; border-radius: 8px; padding: 0 12px; font-size: 15px; font-weight: 400"></label><label style="flex: 1 1 180px; display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600">Storage<select style="height: 42px; border: 1px solid #D7DAE0; border-radius: 8px; padding: 0 10px; font-size: 14px; background: #FFF"><option>PostgreSQL · primary</option><option>PostgreSQL · analytics</option><option>Internal store</option></select></label></div>
+<h2 id="sch-h" style="margin: 18px 0 10px; font-size: 14px; color: #5A6070; text-transform: uppercase; letter-spacing: 0.6px">2 · Fields</h2>
+<div style="overflow-x: auto"><table style="width: 100%; min-width: 620px; border-collapse: collapse; font-size: 14px">
+<thead><tr style="text-align: left; color: #5A6070; font-size: 12px"><th style="padding: 8px; width: 20px"></th><th style="padding: 8px; font-weight: 600">Field</th><th style="padding: 8px; font-weight: 600">Type</th><th style="padding: 8px; font-weight: 600">Default</th><th style="padding: 8px; font-weight: 600; text-align: center">Required</th><th style="padding: 8px; font-weight: 600; text-align: center">Unique</th><th style="padding: 8px"></th></tr></thead>
+<tbody><sc-for list="{{fields}}" as="f" hint-placeholder-count="7"><tr style="border-top: 1px solid #F0F1F4"><td style="padding: 8px; color: #9AA0AE; cursor: grab" aria-hidden="true">⋮⋮</td><td style="padding: 8px; font-family: 'JetBrains Mono', monospace; font-size: 13px">{{f.name}}</td><td style="padding: 8px"><span style="font-size: 12px; font-weight: 600; padding: 4px 9px; border-radius: 6px; background: {{f.tBg}}; color: {{f.tFg}}">{{f.type}}</span></td><td style="padding: 8px; color: #5A6070; font-family: 'JetBrains Mono', monospace; font-size: 12px">{{f.def}}</td><td style="padding: 8px; text-align: center"><input type="checkbox" checked="{{f.req}}" aria-label="Required {{f.name}}" style="width: 16px; height: 16px; accent-color: #0F766E"></td><td style="padding: 8px; text-align: center"><input type="checkbox" checked="{{f.uniq}}" aria-label="Unique {{f.name}}" style="width: 16px; height: 16px; accent-color: #0F766E"></td><td style="padding: 8px; text-align: right"><button type="button" aria-label="Remove {{f.name}}" onClick="{{f.remove}}" style="width: 34px; height: 34px; border: 0; background: transparent; color: #A1350B; font-size: 16px">×</button></td></tr></sc-for></tbody></table></div>
+<div style="margin-top: 12px; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; border: 1.5px dashed #C9CDD6; border-radius: 10px; padding: 10px">
+<label for="nf" style="position: absolute; left: -9999px">New field name</label><input id="nf" placeholder="field_name" style="flex: 1 1 160px; height: 40px; border: 1px solid #D7DAE0; border-radius: 8px; padding: 0 10px; font-family: 'JetBrains Mono', monospace; font-size: 13px">
+<label for="nt" style="position: absolute; left: -9999px">Type</label><select id="nt" style="height: 40px; border: 1px solid #D7DAE0; border-radius: 8px; padding: 0 10px; font-size: 14px; background: #FFF"><option>Text</option><option>Number</option><option>Decimal</option><option>Boolean</option><option>Date</option><option>Select</option><option>Relation</option><option>File</option><option>JSON</option><option>Formula</option></select>
+<button type="button" onClick="{{addField}}" style="height: 40px; padding: 0 14px; border-radius: 8px; border: 0; background: #111318; color: #FFF; font-weight: 600; font-size: 13px">+ Add field</button>
+</div>
+<div style="margin-top: 16px; display: flex; flex-wrap: wrap; gap: 16px; font-size: 13px; color: #3A404D"><label style="display: flex; gap: 8px; align-items: center"><input type="checkbox" checked style="accent-color: #0F766E; width: 16px; height: 16px">Audit history</label><label style="display: flex; gap: 8px; align-items: center"><input type="checkbox" checked style="accent-color: #0F766E; width: 16px; height: 16px">Expose via REST API</label><label style="display: flex; gap: 8px; align-items: center"><input type="checkbox" style="accent-color: #0F766E; width: 16px; height: 16px">Emit webhooks on change</label><label style="display: flex; gap: 8px; align-items: center"><input type="checkbox" checked style="accent-color: #0F766E; width: 16px; height: 16px">Use as workflow trigger</label></div>
+</section>
+
+<aside style="flex: 2 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+<section aria-labelledby="pv-h" style="background: #FFF; border: 1px solid #E3E5EA; border-radius: 14px; padding: 16px"><h2 id="pv-h" style="margin: 0 0 10px; font-size: 14px">Preview</h2>
+<div style="overflow-x: auto; border: 1px solid #EEF0F3; border-radius: 8px"><table style="border-collapse: collapse; font-size: 12px; min-width: 100%"><thead><tr style="background: #F7F8FA"><sc-for list="{{fields}}" as="f" hint-placeholder-count="5"><th style="padding: 8px 10px; text-align: left; white-space: nowrap; font-weight: 600">{{f.name}}</th></sc-for></tr></thead><tbody><tr><sc-for list="{{fields}}" as="f" hint-placeholder-count="5"><td style="padding: 8px 10px; color: #9AA0AE; border-top: 1px solid #EEF0F3">—</td></sc-for></tr></tbody></table></div></section>
+<section aria-labelledby="ddl-h" style="background: #0E1116; color: #D6DAE3; border-radius: 14px; padding: 16px"><div style="display: flex; justify-content: space-between; align-items: center"><h2 id="ddl-h" style="margin: 0; font-size: 14px; color: #FFF">Generated SQL</h2><button type="button" style="height: 32px; padding: 0 10px; border-radius: 6px; border: 1px solid #3A4150; background: transparent; color: #D6DAE3; font-size: 12px">Copy</button></div>
+<pre style="margin: 10px 0 0; font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 1.6; white-space: pre-wrap">{{ddl}}</pre></section>
+</aside>
+</div>
+</main>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1200}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { tpl: 0, extra: 0, removed: {} }; }
+  renderVals() {
+    const s = this.state;
+    const navItems = [['Dashboard','AdminDashboard.dc.html'],['Orders','#'],['Products','#'],['Inventory','Inventory.dc.html'],['Customers','#'],['Tables & templates','TableBuilder.dc.html'],['Workflows','Workflow.dc.html'],['Integrations','Integrations.dc.html'],['Connectors','Connectors.dc.html'],['Settings','#']];
+    const nav = navItems.map(([label, href], i) => ({ label, href, cur: i === 5 ? 'page' : 'false', bg: i === 5 ? '#1E2530' : 'transparent', fg: i === 5 ? '#FFFFFF' : '#C9CDD6' }));
+    const T = [
+      ['Inventory','SKU, stock, warehouse, reorder','inventory_items',[['sku','Text',"''",1,1],['product_name','Text',"''",1,0],['warehouse_id','Relation','—',1,0],['on_hand','Number','0',1,0],['reorder_point','Number','10',0,0],['unit_cost','Decimal','0.00',0,0],['expires_at','Date','null',0,0]]],
+      ['Suppliers','Vendors, lead time, terms','suppliers',[['name','Text',"''",1,1],['email','Text',"''",1,1],['lead_time_days','Number','7',0,0],['payment_terms','Select','net_30',0,0]]],
+      ['Purchase orders','PO lines, status, ETA','purchase_orders',[['po_number','Text',"''",1,1],['supplier_id','Relation','—',1,0],['status','Select','draft',1,0],['eta','Date','null',0,0],['total','Decimal','0.00',0,0]]],
+      ['Warehouses','Locations, bins, capacity','warehouses',[['code','Text',"''",1,1],['city','Text',"''",1,0],['capacity_units','Number','0',0,0]]],
+      ['Blank','Start from scratch','new_table',[['id','Number','auto',1,1]]]
+    ];
+    const tc = { Text: ['#E3E7F1','#2E3E78'], Number: ['#DCF2EC','#0B5A50'], Decimal: ['#DCF2EC','#0B5A50'], Relation: ['#EEE3F3','#5B2A78'], Select: ['#FCE9D9','#8A3A10'], Date: ['#F1ECDA','#6B5200'], Boolean: ['#ECECEC','#3A404D'] };
+    const tpls = T.map(([name, desc], i) => ({ name, desc, on: i === s.tpl, border: i === s.tpl ? '2px solid #0F766E' : '1px solid #E3E5EA', pick: () => this.setState({ tpl: i, extra: 0, removed: {} }) }));
+    const cur = T[s.tpl];
+    let defs = cur[3].map((f, i) => [...f, i]).filter((f) => !s.removed[f[5]]);
+    for (let k = 0; k < s.extra; k++) defs.push(['custom_field_' + (k + 1), 'Text', "''", 0, 0, 100 + k]);
+    const fields = defs.map(([name,type,def,req,uniq,key]) => ({ name, type, def, req: !!req, uniq: !!uniq, tBg: (tc[type]||tc.Text)[0], tFg: (tc[type]||tc.Text)[1], remove: () => key >= 100 ? this.setState({ extra: Math.max(0, s.extra - 1) }) : this.setState({ removed: { ...s.removed, [key]: true } }) }));
+    const sqlType = { Text: 'text', Number: 'integer', Decimal: 'numeric(12,2)', Relation: 'uuid', Select: 'text', Date: 'timestamptz', Boolean: 'boolean' };
+    const ddl = 'CREATE TABLE ' + cur[2] + ' (\n  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),\n' + defs.filter((f) => f[0] !== 'id').map((f) => '  ' + f[0] + ' ' + sqlType[f[1]] + (f[3] ? ' NOT NULL' : '') + (f[4] ? ' UNIQUE' : '')).join(',\n') + (defs.length > 1 ? ',\n' : '') + '  created_at timestamptz DEFAULT now()\n);';
+    return { nav, tpls, fields, tableName: cur[2], ddl, addField: () => this.setState({ extra: s.extra + 1 }) };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Inventory management</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F3F4F6}
+a{color:#0F5E56;text-decoration:none}a:hover{color:#0A403B}
+button,input,select{font-family:inherit}
+</style>
+</helmet>
+<div style="font-family: Inter, system-ui, sans-serif; color: #111318; background: #F3F4F6; min-height: 100vh; display: flex; flex-wrap: wrap">
+<nav aria-label="Admin" style="flex: 1 1 240px; max-width: 256px; background: #0E1116; color: #C9CDD6; padding: 20px 14px; display: flex; flex-direction: column; gap: 2px; box-sizing: border-box">
+<span style="font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 700; color: #FFF; padding: 4px 10px 20px">stockroom<span style="color: #2DD4BF">.</span> <span style="font-size: 12px; font-weight: 500; color: #8A90A0">admin</span></span>
+<sc-for list="{{nav}}" as="n" hint-placeholder-count="10"><a href="{{n.href}}" aria-current="{{n.cur}}" style="padding: 11px 12px; border-radius: 8px; font-size: 14px; font-weight: 500; color: {{n.fg}}; background: {{n.bg}}">{{n.label}}</a></sc-for>
+</nav>
+<div style="flex: 999 1 560px; min-width: 0">
+<main style="padding: 28px; display: flex; flex-direction: column; gap: 18px">
+<div style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 12px">
+<div><h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 30px">Inventory</h1><p style="margin: 4px 0 0; color: #5A6070; font-size: 14px">4,812 SKUs across 3 warehouses · synced 1 min ago</p></div>
+<div style="display: flex; gap: 8px; flex-wrap: wrap"><button type="button" style="height: 42px; padding: 0 14px; border-radius: 10px; border: 1px solid #D7DAE0; background: #FFF; font-weight: 600; font-size: 14px">Import CSV</button><button type="button" style="height: 42px; padding: 0 14px; border-radius: 10px; border: 1px solid #D7DAE0; background: #FFF; font-weight: 600; font-size: 14px">Export</button><button type="button" style="height: 42px; padding: 0 14px; border-radius: 10px; border: 1px solid #D7DAE0; background: #FFF; font-weight: 600; font-size: 14px">New transfer</button><button type="button" style="height: 42px; padding: 0 16px; border-radius: 10px; border: 0; background: #111318; color: #FFF; font-weight: 600; font-size: 14px">+ Purchase order</button></div>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px">
+<sc-for list="{{stats}}" as="s" hint-placeholder-count="5"><div style="background: #FFF; border: 1px solid #E3E5EA; border-radius: 12px; padding: 14px 16px"><span style="font-size: 12px; color: #5A6070">{{s.l}}</span><div style="font-family: 'Space Grotesk', sans-serif; font-size: 24px; font-weight: 600; color: {{s.c}}">{{s.v}}</div></div></sc-for>
+</div>
+
+<div role="tablist" aria-label="Inventory views" style="display: flex; gap: 4px; border-bottom: 1px solid #E3E5EA; flex-wrap: wrap">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="5"><button type="button" role="tab" aria-selected="{{t.on}}" onClick="{{t.pick}}" style="border: 0; background: transparent; padding: 12px 14px; min-height: 44px; font-size: 14px; font-weight: 600; color: {{t.fg}}; border-bottom: 2px solid {{t.line}}; margin-bottom: -1px">{{t.label}}</button></sc-for>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 18px; align-items: flex-start">
+<section aria-label="Stock levels" style="flex: 999 1 640px; min-width: 0; background: #FFF; border: 1px solid #E3E5EA; border-radius: 14px">
+<div style="padding: 14px; display: flex; gap: 8px; flex-wrap: wrap; border-bottom: 1px solid #F0F1F4">
+<label for="isq" style="position: absolute; left: -9999px">Search SKU</label><input id="isq" placeholder="Search SKU, name, barcode" style="flex: 1 1 220px; height: 40px; border: 1px solid #D7DAE0; border-radius: 8px; padding: 0 12px; font-size: 14px">
+<select aria-label="Warehouse" style="height: 40px; border: 1px solid #D7DAE0; border-radius: 8px; padding: 0 10px; font-size: 14px; background: #FFF"><option>All warehouses</option><option>[CITY]-01</option><option>[CITY]-02</option></select>
+<select aria-label="Status" style="height: 40px; border: 1px solid #D7DAE0; border-radius: 8px; padding: 0 10px; font-size: 14px; background: #FFF"><option>Any status</option><option>Low stock</option><option>Out of stock</option><option>Overstock</option></select>
+<select aria-label="Category" style="height: 40px; border: 1px solid #D7DAE0; border-radius: 8px; padding: 0 10px; font-size: 14px; background: #FFF"><option>All categories</option></select>
+</div>
+<div style="overflow-x: auto"><table style="width: 100%; min-width: 860px; border-collapse: collapse; font-size: 14px">
+<thead><tr style="text-align: left; color: #5A6070; font-size: 12px; text-transform: uppercase; letter-spacing: 0.5px; background: #F9FAFB"><th style="padding: 10px 14px; width: 28px"><input type="checkbox" aria-label="Select all" style="width: 16px; height: 16px"></th><th style="padding: 10px 8px; font-weight: 600">Product</th><th style="padding: 10px 8px; font-weight: 600">Warehouse</th><th style="padding: 10px 8px; font-weight: 600; text-align: right">On hand</th><th style="padding: 10px 8px; font-weight: 600; text-align: right">Reserved</th><th style="padding: 10px 8px; font-weight: 600; text-align: right">Available</th><th style="padding: 10px 8px; font-weight: 600; text-align: right">Reorder pt.</th><th style="padding: 10px 8px; font-weight: 600">Status</th><th style="padding: 10px 14px"></th></tr></thead>
+<tbody><sc-for list="{{rows}}" as="r" hint-placeholder-count="9"><tr style="border-top: 1px solid #F0F1F4; background: {{r.rowBg}}">
+<td style="padding: 12px 14px"><input type="checkbox" aria-label="Select {{r.name}}" style="width: 16px; height: 16px"></td>
+<td style="padding: 12px 8px"><button type="button" onClick="{{r.pick}}" style="border: 0; background: transparent; padding: 0; text-align: left; font-size: 14px; color: #111318; min-height: 36px"><strong style="font-weight: 600; display: block">{{r.name}}</strong><span style="font-size: 12px; color: #5A6070">{{r.sku}}</span></button></td>
+<td style="padding: 12px 8px">{{r.wh}}</td><td style="padding: 12px 8px; text-align: right">{{r.onHand}}</td><td style="padding: 12px 8px; text-align: right; color: #5A6070">{{r.res}}</td><td style="padding: 12px 8px; text-align: right; font-weight: 700">{{r.avail}}</td><td style="padding: 12px 8px; text-align: right; color: #5A6070">{{r.rop}}</td>
+<td style="padding: 12px 8px"><span style="font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 999px; background: {{r.sBg}}; color: {{r.sFg}}; white-space: nowrap">{{r.status}}</span></td>
+<td style="padding: 12px 14px"><button type="button" onClick="{{r.pick}}" style="height: 34px; padding: 0 12px; border-radius: 8px; border: 1px solid #D7DAE0; background: #FFF; font-size: 12px; font-weight: 600">Adjust</button></td></tr></sc-for></tbody></table></div>
+<div style="padding: 12px 14px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; font-size: 13px; color: #5A6070; border-top: 1px solid #F0F1F4"><span>Showing 1–9 of 4,812</span><span>‹ 1 2 3 … 535 ›</span></div>
+</section>
+
+<aside aria-label="Stock adjustment" style="flex: 1 1 320px; max-width: 380px; background: #FFF; border: 1px solid #E3E5EA; border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 14px">
+<div><span style="font-size: 12px; color: #5A6070">{{sel.sku}} · {{sel.wh}}</span><h2 style="margin: 2px 0 0; font-size: 18px">{{sel.name}}</h2></div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; text-align: center"><div style="background: #F7F8FA; border-radius: 10px; padding: 10px"><div style="font-size: 20px; font-weight: 700">{{sel.onHand}}</div><span style="font-size: 12px; color: #5A6070">On hand</span></div><div style="background: #F7F8FA; border-radius: 10px; padding: 10px"><div style="font-size: 20px; font-weight: 700">{{sel.res}}</div><span style="font-size: 12px; color: #5A6070">Reserved</span></div><div style="background: #F7F8FA; border-radius: 10px; padding: 10px"><div style="font-size: 20px; font-weight: 700">{{sel.avail}}</div><span style="font-size: 12px; color: #5A6070">Available</span></div></div>
+<fieldset style="border: 0; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 10px"><legend style="font-size: 14px; font-weight: 700; margin-bottom: 8px">Adjust stock</legend>
+<div role="group" aria-label="Adjustment type" style="display: flex; background: #EEF0F3; padding: 3px; border-radius: 9px"><sc-for list="{{modes}}" as="m" hint-placeholder-count="3"><button type="button" aria-pressed="{{m.on}}" onClick="{{m.pick}}" style="flex: 1; height: 36px; border: 0; border-radius: 7px; font-size: 13px; font-weight: 600; background: {{m.bg}}">{{m.label}}</button></sc-for></div>
+<div style="display: flex; align-items: center; gap: 8px"><button type="button" aria-label="Decrease" onClick="{{dec}}" style="width: 44px; height: 44px; border-radius: 8px; border: 1px solid #D7DAE0; background: #FFF; font-size: 18px">−</button><span aria-live="polite" style="flex: 1; text-align: center; font-size: 22px; font-weight: 700">{{delta}}</span><button type="button" aria-label="Increase" onClick="{{inc}}" style="width: 44px; height: 44px; border-radius: 8px; border: 1px solid #D7DAE0; background: #FFF; font-size: 18px">+</button></div>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600">Reason<select style="height: 42px; border: 1px solid #D7DAE0; border-radius: 8px; padding: 0 10px; font-size: 14px; background: #FFF"><option>Received from supplier</option><option>Damaged / expired</option><option>Cycle count correction</option><option>Customer return</option><option>Transfer</option></select></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600">Batch / lot · expiry<input placeholder="LOT-2026-11 · 2027-05-30" style="height: 42px; border: 1px solid #D7DAE0; border-radius: 8px; padding: 0 10px; font-size: 14px"></label>
+<span style="font-size: 13px; color: #5A6070">New on-hand after save: <strong style="color: #111318">{{after}}</strong></span>
+<button type="button" style="height: 46px; border: 0; border-radius: 10px; background: #0F766E; color: #FFF; font-weight: 600">Save adjustment</button>
+</fieldset>
+<div style="border-top: 1px solid #F0F1F4; padding-top: 12px"><h3 style="margin: 0 0 8px; font-size: 14px">Recent movements</h3>
+<sc-for list="{{moves}}" as="mv" hint-placeholder-count="4"><div style="display: flex; justify-content: space-between; font-size: 13px; padding: 6px 0"><span>{{mv.what}}<span style="display: block; font-size: 12px; color: #5A6070">{{mv.when}}</span></span><strong style="color: {{mv.c}}">{{mv.q}}</strong></div></sc-for></div>
+</aside>
+</div>
+</main>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1360}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { sel: 0, tab: 0, mode: 0, delta: 10 }; }
+  renderVals() {
+    const s = this.state;
+    const navItems = [['Dashboard','AdminDashboard.dc.html'],['Orders','#'],['Products','#'],['Inventory','Inventory.dc.html'],['Customers','#'],['Tables & templates','TableBuilder.dc.html'],['Workflows','Workflow.dc.html'],['Integrations','Integrations.dc.html'],['Connectors','Connectors.dc.html'],['Settings','#']];
+    const nav = navItems.map(([label, href], i) => ({ label, href, cur: i === 3 ? 'page' : 'false', bg: i === 3 ? '#1E2530' : 'transparent', fg: i === 3 ? '#FFFFFF' : '#C9CDD6' }));
+    const stats = [['Total units','128,440','#111318'],['Stock value','$412,900','#111318'],['Low stock','23','#A1350B'],['Out of stock','7','#A1350B'],['Open POs','12','#2E3E78']].map(([l,v,c]) => ({ l, v, c }));
+    const tabs = ['Stock levels','Movements','Purchase orders','Transfers','Cycle counts'].map((label, i) => ({ label, on: i === s.tab, fg: i === s.tab ? '#111318' : '#5A6070', line: i === s.tab ? '#0F766E' : 'transparent', pick: () => this.setState({ tab: i }) }));
+    const ST = { ok: ['Healthy','#DCF2EC','#0B5A50'], low: ['Low stock','#FCE9D9','#8A3A10'], out: ['Out of stock','#F9DEDA','#8E1F12'], over: ['Overstock','#E3E7F1','#2E3E78'] };
+    const raw = [
+      ['Acoustica Pro ANC','AC-2201','[CITY]-01',52,14,25,'ok'],
+      ['Brew Co. pour-over kit','BC-0099','[CITY]-01',4,2,10,'low'],
+      ['Hearth Dutch oven Red','HR-0412-R','[CITY]-02',9,3,12,'low'],
+      ['Verde olive oil 1 L','VD-1102','[CITY]-01',0,0,40,'out'],
+      ['Stride trail shoe 42','ST-7781-42','[CITY]-03',64,6,20,'ok'],
+      ['Lumen LED desk lamp','LM-3009','[CITY]-02',410,12,60,'over'],
+      ['Pulse fitness tracker','PL-5510','[CITY]-01',11,4,20,'low'],
+      ['Nordic merino throw','ND-2204','[CITY]-03',38,1,15,'ok'],
+      ['Sonar Studio monitor','SN-3301','[CITY]-01',27,5,15,'ok']
+    ];
+    const rows = raw.map(([name,sku,wh,onHand,res,rop,k], i) => ({ name, sku, wh, onHand, res, rop, avail: onHand - res, status: ST[k][0], sBg: ST[k][1], sFg: ST[k][2], rowBg: i === s.sel ? '#F0F8F6' : '#FFFFFF', pick: () => this.setState({ sel: i }) }));
+    const sel = rows[s.sel];
+    const modes = ['Add','Remove','Set to'].map((label, i) => ({ label, on: i === s.mode, bg: i === s.mode ? '#FFFFFF' : 'transparent', pick: () => this.setState({ mode: i }) }));
+    const after = s.mode === 0 ? sel.onHand + s.delta : s.mode === 1 ? Math.max(0, sel.onHand - s.delta) : s.delta;
+    const moves = [['PO-2291 received','Nov 28 · 14:02','+40','#0B6B4F'],['Order SR-104882 reserved','Nov 27 · 18:40','−1','#A1350B'],['Cycle count correction','Nov 25 · 09:15','−2','#A1350B'],['Return SR-103402','Nov 20 · 11:30','+1','#0B6B4F']].map(([what,when,q,c]) => ({ what, when, q, c }));
+    return { nav, stats, tabs, rows, sel, modes, delta: (s.mode === 2 ? '' : s.mode === 0 ? '+' : '−') + s.delta, after, moves,
+      inc: () => this.setState({ delta: s.delta + 1 }), dec: () => this.setState({ delta: Math.max(0, s.delta - 1) }) };
+  }
+}
+</script>
+</body>
+</html>

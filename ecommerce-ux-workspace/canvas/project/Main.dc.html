@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Storefront home</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F6F6F3}
+a{color:#0F5E56;text-decoration:none}a:hover{color:#0A403B}
+button{font-family:inherit;cursor:pointer}
+input{font-family:inherit}
+</style>
+</helmet>
+<div style="font-family: Inter, system-ui, sans-serif; color: #14161A; background: #F6F6F3; min-height: 100vh">
+
+<div style="background: #14161A; color: #E8E8E3; font-size: 13px; padding: 10px 24px; display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between">
+<span>Free shipping on orders over [AMOUNT] · Same-day dispatch before 2 pm</span>
+<span style="display: flex; gap: 20px"><a href="#" style="color: #E8E8E3">Track order</a><a href="#" style="color: #E8E8E3">Help</a><a href="#" style="color: #E8E8E3">EN · USD</a></span>
+</div>
+
+<header style="background: #FFFFFF; border-bottom: 1px solid #E4E4DE">
+<div style="max-width: 1320px; margin: 0 auto; padding: 18px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 24px">
+<a href="#" style="font-family: 'Space Grotesk', sans-serif; font-size: 26px; font-weight: 700; color: #14161A; letter-spacing: -0.5px">stockroom<span style="color: #0F766E">.</span></a>
+<form style="flex: 1 1 360px; display: flex; align-items: center; gap: 0; border: 1.5px solid #14161A; border-radius: 10px; overflow: hidden; background: #FFF">
+<label for="cat-sel" style="position: absolute; left: -9999px">Category</label>
+<select id="cat-sel" style="border: 0; background: #F0F0EB; padding: 0 12px; height: 46px; font: inherit; font-size: 14px; color: #14161A"><option>All categories</option><option>Electronics</option><option>Home</option></select>
+<label for="q" style="position: absolute; left: -9999px">Search products</label>
+<input id="q" placeholder="Search 12,000+ products, SKUs, brands" style="flex: 1; border: 0; padding: 0 14px; height: 46px; font-size: 15px; outline: none; min-width: 0">
+<button type="button" aria-label="Search" style="border: 0; background: #14161A; color: #FFF; width: 54px; height: 46px; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg></button>
+</form>
+<nav aria-label="Account" style="display: flex; align-items: center; gap: 6px">
+<a href="Auth.dc.html" style="display: flex; align-items: center; gap: 8px; padding: 8px 12px; color: #14161A; font-size: 14px; min-height: 44px; box-sizing: border-box"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21a8 8 0 0 1 16 0"></path></svg><span style="line-height: 1.2"><span style="display: block; font-size: 12px; color: #5B5E66">Hello, sign in</span>Account</span></a>
+<a href="#" aria-label="Compare list" style="position: relative; width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; color: #14161A"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 4v16M17 4v16M3 8h8M13 16h8"></path></svg><span style="position: absolute; top: 4px; right: 2px; background: #14161A; color: #FFF; font-size: 11px; font-weight: 600; min-width: 18px; height: 18px; border-radius: 9px; display: flex; align-items: center; justify-content: center">{{compareCount}}</span></a>
+<a href="Profile.dc.html" aria-label="Favorites" style="position: relative; width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; color: #14161A"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8z"></path></svg><span style="position: absolute; top: 4px; right: 2px; background: #C2410C; color: #FFF; font-size: 11px; font-weight: 600; min-width: 18px; height: 18px; border-radius: 9px; display: flex; align-items: center; justify-content: center">{{favCount}}</span></a>
+<a href="Cart.dc.html" style="display: flex; align-items: center; gap: 10px; background: #0F766E; color: #FFF; padding: 0 16px; height: 48px; border-radius: 10px; font-weight: 600; font-size: 14px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="9" cy="20" r="1.4"></circle><circle cx="18" cy="20" r="1.4"></circle><path d="M2 3h3l2.6 12.2a2 2 0 0 0 2 1.6h8.2a2 2 0 0 0 2-1.5L22 7H6"></path></svg>Cart · {{cartCount}}</a>
+</nav>
+</div>
+<nav aria-label="Categories" style="max-width: 1320px; margin: 0 auto; padding: 0 24px; display: flex; flex-wrap: wrap; gap: 4px; font-size: 14px; font-weight: 500">
+<a href="Category.dc.html" style="display: flex; align-items: center; gap: 8px; padding: 12px 14px; background: #14161A; color: #FFF; border-radius: 8px 8px 0 0"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"></path></svg>All departments</a>
+<a href="Category.dc.html" style="padding: 12px 14px; color: #14161A">Electronics</a>
+<a href="Category.dc.html" style="padding: 12px 14px; color: #14161A">Home &amp; Kitchen</a>
+<a href="Category.dc.html" style="padding: 12px 14px; color: #14161A">Fashion</a>
+<a href="Category.dc.html" style="padding: 12px 14px; color: #14161A">Beauty</a>
+<a href="Category.dc.html" style="padding: 12px 14px; color: #14161A">Sports</a>
+<a href="Category.dc.html" style="padding: 12px 14px; color: #14161A">Grocery</a>
+<a href="Category.dc.html" style="padding: 12px 14px; color: #C2410C; font-weight: 600">Deals of the day</a>
+</nav>
+</header>
+
+<main style="max-width: 1320px; margin: 0 auto; padding: 24px">
+
+<section aria-label="Featured promotions" style="display: flex; flex-wrap: wrap; gap: 16px">
+<div style="flex: 999 1 640px; min-width: 0; position: relative; border-radius: 18px; overflow: hidden; background: #0F3D39; color: #FFF; min-height: 420px; display: flex">
+<div style="flex: 1 1 50%; padding: 56px 56px 72px; display: flex; flex-direction: column; justify-content: center; gap: 18px; min-width: 280px">
+<span style="font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase; color: #9FE3D7; font-weight: 600">{{slide.kicker}}</span>
+<h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 52px; line-height: 1.02; letter-spacing: -1.5px">{{slide.title}}</h1>
+<p style="margin: 0; font-size: 17px; line-height: 1.5; color: #CFE7E2; max-width: 420px">{{slide.body}}</p>
+<div style="display: flex; gap: 12px; flex-wrap: wrap; margin-top: 6px">
+<a href="Category.dc.html" style="background: #FFFFFF; color: #0F3D39; padding: 14px 24px; border-radius: 10px; font-weight: 600">Shop now</a>
+<a href="Category.dc.html" style="border: 1.5px solid #9FE3D7; color: #FFF; padding: 13px 22px; border-radius: 10px; font-weight: 600">View collection</a>
+</div>
+</div>
+<div style="flex: 1 1 40%; min-width: 240px; background: #17524C; display: flex; align-items: center; justify-content: center">
+<div style="width: 260px; height: 260px; border-radius: 50%; background: #2A6F67; display: flex; align-items: center; justify-content: center; color: #9FE3D7; font-size: 14px">[HERO IMAGE]</div>
+</div>
+<button type="button" aria-label="Previous slide" onClick="{{prev}}" style="position: absolute; left: 16px; top: 50%; margin-top: -22px; width: 44px; height: 44px; border-radius: 50%; border: 0; background: #FFFFFF; color: #14161A; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg></button>
+<button type="button" aria-label="Next slide" onClick="{{next}}" style="position: absolute; right: 16px; top: 50%; margin-top: -22px; width: 44px; height: 44px; border-radius: 50%; border: 0; background: #FFFFFF; color: #14161A; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></button>
+<div style="position: absolute; left: 56px; bottom: 28px; display: flex; gap: 8px">
+<sc-for list="{{dots}}" as="d" hint-placeholder-count="3"><button type="button" aria-label="{{d.label}}" onClick="{{d.go}}" style="width: {{d.w}}; height: 8px; border-radius: 4px; border: 0; padding: 0; background: {{d.bg}}"></button></sc-for>
+</div>
+</div>
+<div style="flex: 1 1 300px; display: flex; flex-direction: column; gap: 16px">
+<div style="flex: 1; border-radius: 18px; background: #F3E3D3; padding: 28px; display: flex; flex-direction: column; justify-content: space-between; min-height: 190px">
+<div><span style="font-size: 12px; font-weight: 600; color: #8A3A10; text-transform: uppercase; letter-spacing: 1px">Flash sale · ends 23:59</span><h2 style="margin: 8px 0 0; font-family: 'Space Grotesk', sans-serif; font-size: 28px; line-height: 1.1">Up to [X]% off kitchen essentials</h2></div>
+<a href="Category.dc.html" style="color: #8A3A10; font-weight: 600">Shop the sale →</a>
+</div>
+<div style="flex: 1; border-radius: 18px; background: #E3E7F1; padding: 28px; display: flex; flex-direction: column; justify-content: space-between; min-height: 190px">
+<div><span style="font-size: 12px; font-weight: 600; color: #2E3E78; text-transform: uppercase; letter-spacing: 1px">New arrivals</span><h2 style="margin: 8px 0 0; font-family: 'Space Grotesk', sans-serif; font-size: 28px; line-height: 1.1">Smart home, restocked weekly</h2></div>
+<a href="Category.dc.html" style="color: #2E3E78; font-weight: 600">Explore →</a>
+</div>
+</div>
+</section>
+
+<section aria-label="Service promises" style="margin-top: 20px; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px">
+<div style="background: #FFF; border: 1px solid #E4E4DE; border-radius: 12px; padding: 16px 18px; font-size: 14px"><strong style="display: block">Live stock levels</strong><span style="color: #5B5E66">Every item shows real-time availability</span></div>
+<div style="background: #FFF; border: 1px solid #E4E4DE; border-radius: 12px; padding: 16px 18px; font-size: 14px"><strong style="display: block">Secure checkout</strong><span style="color: #5B5E66">Cards, wallets, UPI, COD</span></div>
+<div style="background: #FFF; border: 1px solid #E4E4DE; border-radius: 12px; padding: 16px 18px; font-size: 14px"><strong style="display: block">30-day returns</strong><span style="color: #5B5E66">Free pickup on eligible items</span></div>
+<div style="background: #FFF; border: 1px solid #E4E4DE; border-radius: 12px; padding: 16px 18px; font-size: 14px"><strong style="display: block">Order updates on WhatsApp</strong><span style="color: #5B5E66">Opt in at checkout</span></div>
+</section>
+
+<section aria-labelledby="cat-h" style="margin-top: 48px">
+<div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px"><h2 id="cat-h" style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 30px; letter-spacing: -0.5px">Shop by category</h2><a href="Category.dc.html" style="font-weight: 600; font-size: 14px">All categories →</a></div>
+<div style="margin-top: 20px; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 14px">
+<sc-for list="{{cats}}" as="c" hint-placeholder-count="6"><a href="Category.dc.html" style="background: #FFF; border: 1px solid #E4E4DE; border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 12px; color: #14161A"><span style="height: 96px; border-radius: 10px; background: {{c.tint}}; display: block"></span><span style="font-weight: 600; font-size: 15px">{{c.name}}</span><span style="font-size: 13px; color: #5B5E66; margin-top: -8px">{{c.count}}</span></a></sc-for>
+</div>
+</section>
+
+<section aria-labelledby="pg-h" style="margin-top: 48px">
+<div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px">
+<h2 id="pg-h" style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 30px; letter-spacing: -0.5px">Trending now</h2>
+<div role="tablist" aria-label="Product filter" style="display: flex; gap: 6px; background: #ECECE6; padding: 4px; border-radius: 10px">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="4"><button type="button" role="tab" aria-selected="{{t.on}}" onClick="{{t.pick}}" style="border: 0; padding: 10px 16px; min-height: 40px; border-radius: 8px; font-size: 14px; font-weight: 600; background: {{t.bg}}; color: {{t.fg}}">{{t.label}}</button></sc-for>
+</div>
+</div>
+<div style="margin-top: 20px; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 18px">
+<sc-for list="{{products}}" as="p" hint-placeholder-count="8">
+<article style="background: #FFF; border: 1px solid #E4E4DE; border-radius: 16px; overflow: hidden; display: flex; flex-direction: column">
+<div style="position: relative; height: 220px; background: {{p.tint}}; display: flex; align-items: center; justify-content: center; color: #5B5E66; font-size: 13px">[PRODUCT IMAGE]
+<span style="position: absolute; top: 12px; left: 12px; font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 999px; background: {{p.stockBg}}; color: {{p.stockFg}}">{{p.stock}}</span>
+<div style="position: absolute; top: 10px; right: 10px; display: flex; flex-direction: column; gap: 8px">
+<button type="button" aria-label="{{p.favLabel}}" aria-pressed="{{p.isFav}}" onClick="{{p.toggleFav}}" style="width: 44px; height: 44px; border-radius: 50%; border: 1px solid #E4E4DE; background: #FFF; color: #C2410C; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="{{p.heartFill}}" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8z"></path></svg></button>
+<button type="button" aria-label="{{p.cmpLabel}}" aria-pressed="{{p.isCmp}}" onClick="{{p.toggleCmp}}" style="width: 44px; height: 44px; border-radius: 50%; border: 1px solid #E4E4DE; background: {{p.cmpBg}}; color: {{p.cmpFg}}; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 4v16M17 4v16M3 8h8M13 16h8"></path></svg></button>
+</div>
+</div>
+<div style="padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 6px; flex: 1">
+<span style="font-size: 12px; color: #5B5E66; text-transform: uppercase; letter-spacing: 0.8px">{{p.brand}}</span>
+<a href="Product.dc.html" style="color: #14161A; font-weight: 600; font-size: 16px; line-height: 1.35">{{p.name}}</a>
+<span style="font-size: 13px; color: #5B5E66">★ {{p.rating}} · {{p.reviews}} reviews · SKU {{p.sku}}</span>
+<div style="display: flex; align-items: baseline; gap: 8px; margin-top: 4px"><span style="font-size: 20px; font-weight: 700">{{p.price}}</span><span style="font-size: 14px; color: #5B5E66; text-decoration: line-through">{{p.was}}</span></div>
+<button type="button" onClick="{{p.add}}" disabled="{{p.soldOut}}" style="margin-top: auto; border: 0; border-radius: 10px; height: 46px; font-weight: 600; font-size: 15px; background: {{p.btnBg}}; color: {{p.btnFg}}; display: flex; align-items: center; justify-content: center; gap: 8px">{{p.btnLabel}}</button>
+</div>
+</article>
+</sc-for>
+</div>
+</section>
+
+<section style="margin-top: 48px; border-radius: 18px; background: #14161A; color: #FFF; padding: 40px; display: flex; flex-wrap: wrap; gap: 24px; align-items: center; justify-content: space-between">
+<div style="max-width: 560px"><h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 30px">Get restock alerts &amp; member prices</h2><p style="margin: 8px 0 0; color: #B9BBC1">One email a week. Back-in-stock notifications for anything on your wishlist.</p></div>
+<form style="display: flex; gap: 10px; flex-wrap: wrap; flex: 1 1 360px; max-width: 480px">
+<label for="nl" style="position: absolute; left: -9999px">Email address</label>
+<input id="nl" type="email" placeholder="you@email.com" style="flex: 1 1 220px; height: 50px; border-radius: 10px; border: 0; padding: 0 16px; font-size: 15px">
+<button type="button" style="height: 50px; padding: 0 24px; border-radius: 10px; border: 0; background: #2DD4BF; color: #0A2B28; font-weight: 700; font-size: 15px">Subscribe</button>
+</form>
+</section>
+</main>
+
+<footer style="margin-top: 56px; background: #FFFFFF; border-top: 1px solid #E4E4DE">
+<div style="max-width: 1320px; margin: 0 auto; padding: 48px 24px 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 32px; font-size: 14px">
+<div style="display: flex; flex-direction: column; gap: 10px"><span style="font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 700">stockroom<span style="color: #0F766E">.</span></span><span style="color: #5B5E66; line-height: 1.5">[COMPANY ADDRESS]<br>support@[DOMAIN] · [PHONE]</span></div>
+<div style="display: flex; flex-direction: column; gap: 10px"><strong>Shop</strong><a href="Category.dc.html">All categories</a><a href="#">Deals</a><a href="#">New arrivals</a><a href="#">Gift cards</a></div>
+<div style="display: flex; flex-direction: column; gap: 10px"><strong>Customer care</strong><a href="Profile.dc.html">Track an order</a><a href="#">Returns &amp; refunds</a><a href="#">Shipping info</a><a href="#">FAQ</a></div>
+<div style="display: flex; flex-direction: column; gap: 10px"><strong>Account</strong><a href="Auth.dc.html">Sign in / Register</a><a href="Profile.dc.html">Order history</a><a href="Profile.dc.html">Saved addresses</a><a href="Profile.dc.html">Wishlist</a></div>
+<div style="display: flex; flex-direction: column; gap: 10px"><strong>We accept</strong><div style="display: flex; flex-wrap: wrap; gap: 6px"><span style="border: 1px solid #E4E4DE; border-radius: 6px; padding: 4px 8px; font-size: 12px">Visa</span><span style="border: 1px solid #E4E4DE; border-radius: 6px; padding: 4px 8px; font-size: 12px">Mastercard</span><span style="border: 1px solid #E4E4DE; border-radius: 6px; padding: 4px 8px; font-size: 12px">PayPal</span><span style="border: 1px solid #E4E4DE; border-radius: 6px; padding: 4px 8px; font-size: 12px">UPI</span><span style="border: 1px solid #E4E4DE; border-radius: 6px; padding: 4px 8px; font-size: 12px">COD</span></div></div>
+</div>
+<div style="max-width: 1320px; margin: 0 auto; padding: 16px 24px 28px; border-top: 1px solid #E4E4DE; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 13px; color: #5B5E66"><span>© 2026 [COMPANY NAME]</span><span style="display: flex; gap: 18px"><a href="#">Privacy</a><a href="#">Terms</a><a href="#">Cookies</a></span></div>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2480}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { slide: 0, tab: 0, cart: 2, favs: { 1: true }, cmp: { 3: true } }; }
+  renderVals() {
+    const s = this.state;
+    const slides = [
+      { kicker: 'Season launch', title: 'Everything for the home, in stock and shipping today', body: 'Live inventory on every product page, so what you see is what ships.' },
+      { kicker: 'Electronics week', title: 'Audio, wearables & smart gear', body: 'Compare up to four products side by side before you buy.' },
+      { kicker: 'Members only', title: 'Early access to restocks', body: 'Join the wishlist and get notified the moment items return.' }
+    ];
+    const cats = [
+      ['Electronics','1,240 items','#DDE7EE'],['Home & Kitchen','2,031 items','#EFE6DA'],['Fashion','3,410 items','#EADFE8'],
+      ['Beauty','980 items','#F2E3E0'],['Sports','760 items','#DFEADF'],['Grocery','1,505 items','#EEEBD8']
+    ].map(([name,count,tint]) => ({ name, count, tint }));
+    const raw = [
+      ['Acoustica','Wireless noise-cancelling headphones','4.7','1.2k','AC-2201','$149','$199','in','#E6EBF0'],
+      ['Hearth','Cast-iron Dutch oven, 5.5 qt','4.8','860','HR-0412','$89','$120','low','#F0E6DD'],
+      ['Stride','Trail running shoes, men’s','4.5','2.1k','ST-7781','$110','','in','#E3ECE3'],
+      ['Lumen','Smart LED desk lamp with USB-C','4.6','540','LM-3009','$59','$79','in','#EEEAD9'],
+      ['Verde','Organic cold-pressed olive oil, 1 L','4.9','3.4k','VD-1102','$24','','out','#E9EDDD'],
+      ['Pulse','Fitness tracker with heart-rate','4.3','1.7k','PL-5510','$69','$89','low','#E6E3EF'],
+      ['Nordic','Merino wool throw blanket','4.7','410','ND-2204','$95','','in','#EFE4E4'],
+      ['Brew Co.','Pour-over coffee kit, glass','4.6','720','BC-0099','$45','$55','in','#EDE6DC']
+    ];
+    const stockMap = { in: ['In stock','#DCF2EC','#0B5A50'], low: ['Only 3 left','#FCE9D9','#8A3A10'], out: ['Out of stock','#ECECEC','#4A4D55'] };
+    const products = raw.map((r, i) => {
+      const [brand,name,rating,reviews,sku,price,was,st,tint] = r;
+      const isFav = !!s.favs[i], isCmp = !!s.cmp[i], soldOut = st === 'out';
+      return { brand, name, rating, reviews, sku, price, was, tint,
+        stock: stockMap[st][0], stockBg: stockMap[st][1], stockFg: stockMap[st][2],
+        isFav, heartFill: isFav ? 'currentColor' : 'none', favLabel: isFav ? 'Remove from favorites' : 'Add to favorites',
+        isCmp, cmpBg: isCmp ? '#14161A' : '#FFFFFF', cmpFg: isCmp ? '#FFFFFF' : '#14161A', cmpLabel: isCmp ? 'Remove from compare' : 'Add to compare',
+        soldOut, btnLabel: soldOut ? 'Notify me when back' : 'Add to cart', btnBg: soldOut ? '#ECECE6' : '#14161A', btnFg: soldOut ? '#4A4D55' : '#FFFFFF',
+        toggleFav: () => this.setState({ favs: { ...s.favs, [i]: !isFav } }),
+        toggleCmp: () => this.setState({ cmp: { ...s.cmp, [i]: !isCmp } }),
+        add: () => { if (!soldOut) this.setState({ cart: s.cart + 1 }); } };
+    });
+    const tabs = ['Best sellers','New','Top rated','On sale'].map((label, i) => ({ label, on: i === s.tab, bg: i === s.tab ? '#FFFFFF' : 'transparent', fg: '#14161A', pick: () => this.setState({ tab: i }) }));
+    const dots = slides.map((_, i) => ({ label: 'Go to slide ' + (i + 1), w: i === s.slide ? '28px' : '8px', bg: i === s.slide ? '#FFFFFF' : '#6FA79F', go: () => this.setState({ slide: i }) }));
+    return {
+      slide: slides[s.slide], dots, cats, products, tabs,
+      prev: () => this.setState({ slide: (s.slide + 2) % 3 }), next: () => this.setState({ slide: (s.slide + 1) % 3 }),
+      cartCount: s.cart, favCount: Object.values(s.favs).filter(Boolean).length, compareCount: Object.values(s.cmp).filter(Boolean).length
+    };
+  }
+}
+</script>
+</body>
+</html>

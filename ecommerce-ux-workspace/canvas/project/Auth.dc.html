@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sign in, register, reset password</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F6F6F3}
+a{color:#0F5E56;text-decoration:none}a:hover{color:#0A403B}
+button,input{font-family:inherit}
+</style>
+</helmet>
+<div style="font-family: Inter, system-ui, sans-serif; color: #14161A; background: #F6F6F3; min-height: 100vh; display: flex; flex-wrap: wrap">
+<div style="flex: 1 1 480px; background: #0F3D39; color: #FFF; padding: 56px; display: flex; flex-direction: column; justify-content: space-between; gap: 32px; min-height: 360px; box-sizing: border-box">
+<a href="Main.dc.html" style="font-family: 'Space Grotesk', sans-serif; font-size: 26px; font-weight: 700; color: #FFF">stockroom<span style="color: #2DD4BF">.</span></a>
+<div style="max-width: 460px"><h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 44px; line-height: 1.05; letter-spacing: -1px">One account for orders, wishlists and restock alerts.</h2>
+<ul style="margin: 24px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px; color: #CFE7E2; font-size: 15px"><li>✓ Track every order in real time</li><li>✓ Save addresses for one-tap checkout</li><li>✓ Get notified when favorites are back in stock</li></ul></div>
+<span style="font-size: 13px; color: #9FC9C2">© 2026 [COMPANY NAME]</span>
+</div>
+
+<div style="flex: 1 1 520px; display: flex; align-items: center; justify-content: center; padding: 48px 24px; box-sizing: border-box">
+<div style="width: 100%; max-width: 440px; display: flex; flex-direction: column; gap: 20px">
+<div role="tablist" aria-label="Account" style="display: flex; background: #ECECE6; padding: 4px; border-radius: 12px">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="3"><button type="button" role="tab" aria-selected="{{t.on}}" onClick="{{t.pick}}" style="flex: 1; height: 44px; border: 0; border-radius: 9px; font-weight: 600; font-size: 14px; background: {{t.bg}}; color: #14161A">{{t.label}}</button></sc-for>
+</div>
+
+<sc-if value="{{isLogin}}" hint-placeholder-val="{{ true }}">
+<form style="display: flex; flex-direction: column; gap: 16px">
+<div><h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 32px">Welcome back</h1><p style="margin: 6px 0 0; color: #5B5E66">Sign in to continue to checkout.</p></div>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600">Email or phone<input type="text" placeholder="you@email.com" style="height: 48px; border: 1px solid #C9C9C2; border-radius: 10px; padding: 0 14px; font-size: 15px; font-weight: 400"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600">Password<input type="password" placeholder="••••••••" style="height: 48px; border: 1px solid #C9C9C2; border-radius: 10px; padding: 0 14px; font-size: 15px; font-weight: 400"></label>
+<div style="display: flex; justify-content: space-between; align-items: center; font-size: 14px"><label style="display: flex; gap: 8px; align-items: center"><input type="checkbox" style="accent-color: #0F766E; width: 18px; height: 18px">Remember me</label><button type="button" onClick="{{goForgot}}" style="border: 0; background: transparent; color: #0F5E56; font-weight: 600; min-height: 44px">Forgot password?</button></div>
+<button type="button" style="height: 52px; border: 0; border-radius: 10px; background: #14161A; color: #FFF; font-weight: 600; font-size: 16px">Sign in</button>
+<div style="display: flex; align-items: center; gap: 12px; color: #5B5E66; font-size: 13px"><span style="flex: 1; height: 1px; background: #DDDDD6"></span>or continue with<span style="flex: 1; height: 1px; background: #DDDDD6"></span></div>
+<div style="display: flex; gap: 10px"><button type="button" style="flex: 1; height: 48px; border: 1px solid #C9C9C2; border-radius: 10px; background: #FFF; font-weight: 600">Google</button><button type="button" style="flex: 1; height: 48px; border: 1px solid #C9C9C2; border-radius: 10px; background: #FFF; font-weight: 600">Apple</button><button type="button" style="flex: 1; height: 48px; border: 1px solid #C9C9C2; border-radius: 10px; background: #FFF; font-weight: 600">OTP</button></div>
+</form>
+</sc-if>
+
+<sc-if value="{{isRegister}}" hint-placeholder-val="{{ false }}">
+<form style="display: flex; flex-direction: column; gap: 14px">
+<div><h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 32px">Create your account</h1><p style="margin: 6px 0 0; color: #5B5E66">Takes under a minute.</p></div>
+<div style="display: flex; gap: 12px"><label style="flex: 1; display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600">First name<input style="height: 48px; border: 1px solid #C9C9C2; border-radius: 10px; padding: 0 14px; font-size: 15px; min-width: 0"></label><label style="flex: 1; display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600">Last name<input style="height: 48px; border: 1px solid #C9C9C2; border-radius: 10px; padding: 0 14px; font-size: 15px; min-width: 0"></label></div>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600">Email<input type="email" style="height: 48px; border: 1px solid #C9C9C2; border-radius: 10px; padding: 0 14px; font-size: 15px"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600">Mobile (for OTP &amp; WhatsApp updates)<input type="tel" style="height: 48px; border: 1px solid #C9C9C2; border-radius: 10px; padding: 0 14px; font-size: 15px"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600">Password<input type="password" style="height: 48px; border: 1px solid #C9C9C2; border-radius: 10px; padding: 0 14px; font-size: 15px"></label>
+<div aria-hidden="true" style="display: flex; gap: 6px"><span style="flex: 1; height: 4px; border-radius: 2px; background: #0F766E"></span><span style="flex: 1; height: 4px; border-radius: 2px; background: #0F766E"></span><span style="flex: 1; height: 4px; border-radius: 2px; background: #DDDDD6"></span><span style="flex: 1; height: 4px; border-radius: 2px; background: #DDDDD6"></span></div>
+<span style="font-size: 12px; color: #5B5E66; margin-top: -6px">Medium strength · 8+ characters with a number and symbol</span>
+<label style="display: flex; gap: 10px; align-items: flex-start; font-size: 14px"><input type="checkbox" style="accent-color: #0F766E; width: 18px; height: 18px; margin-top: 1px">I agree to the [TERMS] and [PRIVACY POLICY]</label>
+<button type="button" style="height: 52px; border: 0; border-radius: 10px; background: #0F766E; color: #FFF; font-weight: 600; font-size: 16px">Create account</button>
+</form>
+</sc-if>
+
+<sc-if value="{{isForgot}}" hint-placeholder-val="{{ false }}">
+<form style="display: flex; flex-direction: column; gap: 16px">
+<div><h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 32px">Reset your password</h1><p style="margin: 6px 0 0; color: #5B5E66; line-height: 1.5">Enter your email or phone. We’ll send a reset link or a 6-digit code.</p></div>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600">Email or phone<input style="height: 48px; border: 1px solid #C9C9C2; border-radius: 10px; padding: 0 14px; font-size: 15px; font-weight: 400"></label>
+<button type="button" onClick="{{sendCode}}" style="height: 52px; border: 0; border-radius: 10px; background: #14161A; color: #FFF; font-weight: 600; font-size: 16px">Send reset code</button>
+<sc-if value="{{codeSent}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 12px; background: #FFF; border: 1px solid #E4E4DE; border-radius: 12px; padding: 16px">
+<span role="status" style="font-size: 14px; color: #0B5A50; font-weight: 600">Code sent. It expires in 10 minutes.</span>
+<div style="display: flex; gap: 8px"><sc-for list="{{otp}}" as="d" hint-placeholder-count="6"><label style="flex: 1"><span style="position: absolute; left: -9999px">{{d.label}}</span><input maxlength="1" style="width: 100%; box-sizing: border-box; height: 52px; text-align: center; font-size: 20px; border: 1px solid #C9C9C2; border-radius: 10px"></label></sc-for></div>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600">New password<input type="password" style="height: 48px; border: 1px solid #C9C9C2; border-radius: 10px; padding: 0 14px; font-size: 15px"></label>
+<button type="button" style="height: 48px; border: 0; border-radius: 10px; background: #0F766E; color: #FFF; font-weight: 600">Update password</button>
+</div>
+</sc-if>
+<button type="button" onClick="{{goLogin}}" style="border: 0; background: transparent; color: #0F5E56; font-weight: 600; min-height: 44px">← Back to sign in</button>
+</form>
+</sc-if>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":980}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { v: 0, sent: false }; }
+  renderVals() {
+    const s = this.state;
+    const tabs = ['Sign in','Register','Forgot password'].map((label, i) => ({ label, on: i === s.v, bg: i === s.v ? '#FFFFFF' : 'transparent', pick: () => this.setState({ v: i }) }));
+    return { tabs, isLogin: s.v === 0, isRegister: s.v === 1, isForgot: s.v === 2, codeSent: s.sent,
+      otp: [1,2,3,4,5,6].map((n) => ({ label: 'Digit ' + n })),
+      goForgot: () => this.setState({ v: 2 }), goLogin: () => this.setState({ v: 0, sent: false }), sendCode: () => this.setState({ sent: true }) };
+  }
+}
+</script>
+</body>
+</html>
