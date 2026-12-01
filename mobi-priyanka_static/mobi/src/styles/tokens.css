@@ -1,0 +1,147 @@
+/*
+ * Mobi design tokens — the single source of truth for branding.
+ * Colors are "R G B" triplets so Tailwind can apply opacity (bg-primary/10).
+ * These are the defaults (the Mobi Signature brand). Other brands override the
+ * same variables at runtime from src/branding/presets.ts; components never
+ * hardcode colors.
+ */
+:root {
+  /* Brand */
+  --color-primary: 76 39 140; /* Mobi Royal Purple */
+  --color-primary-hover: 63 31 118;
+  --color-primary-active: 50 24 96;
+  --color-primary-soft: 243 239 251;
+  --color-primary-muted: 225 216 245;
+  --color-primary-fg: 255 255 255;
+
+  --color-secondary: 63 63 92;
+  --color-secondary-soft: 240 240 245;
+  --color-secondary-fg: 255 255 255;
+
+  /* Accent: highlights, promos and emphasis chips */
+  --color-accent: 176 138 62; /* Royal gold, used sparingly */
+  --color-accent-soft: 249 243 230;
+  --color-accent-fg: 24 22 33;
+
+  /* Backgrounds and surfaces */
+  --color-bg: 245 244 248;
+  --color-bg-subtle: 236 234 242;
+  --color-surface: 255 255 255;
+  --color-surface-raised: 255 255 255;
+  --color-surface-muted: 248 247 250;
+
+  /* Text */
+  --color-text: 22 17 34;
+  --color-text-muted: 98 94 116;
+  --color-text-subtle: 147 143 164;
+  --color-text-inverse: 255 255 255;
+
+  /* Borders */
+  --color-border: 232 230 238;
+  --color-border-strong: 213 210 224;
+
+  /* States */
+  --color-success: 4 138 82;
+  --color-success-soft: 222 245 233;
+  --color-warning: 178 92 0;
+  --color-warning-soft: 255 241 212;
+  --color-error: 200 30 46;
+  --color-error-soft: 254 232 234;
+  --color-info: 37 99 235;
+  --color-info-soft: 225 236 255;
+
+  /* Buttons */
+  --btn-primary-bg: var(--color-primary);
+  --btn-primary-bg-hover: var(--color-primary-hover);
+  --btn-primary-fg: var(--color-primary-fg);
+  --btn-secondary-bg: var(--color-primary-soft);
+  --btn-secondary-bg-hover: var(--color-primary-muted);
+  --btn-secondary-fg: var(--color-primary-active);
+  --btn-danger-bg: var(--color-error);
+  --btn-danger-fg: 255 255 255;
+
+  /* Inputs */
+  --input-bg: var(--color-surface);
+  --input-border: var(--color-border-strong);
+  --input-focus: var(--color-primary);
+  --input-placeholder: var(--color-text-subtle);
+
+  /* Tables */
+  --table-head-bg: var(--color-surface-muted);
+  --table-head-fg: var(--color-text-muted);
+  --table-row-hover: var(--color-surface-muted);
+  --table-border: var(--color-border);
+
+  --color-overlay: 22 20 32;
+
+  /* Shape, depth, type */
+  --radius-card: 12px;
+  --radius-control: 8px;
+  --radius-button: 8px;
+  --card-border: var(--color-border);
+  --shadow-card: 0 1px 0 rgb(22 17 34 / 0.04), 0 1px 3px rgb(22 17 34 / 0.04);
+  --shadow-pop: 0 0 0 1px rgb(22 17 34 / 0.06), 0 12px 32px -8px rgb(22 17 34 / 0.20);
+  --shadow-brand: inset 0 1px 0 rgb(255 255 255 / 0.16), inset 0 -1px 0 rgb(0 0 0 / 0.18), 0 1px 2px rgb(var(--color-primary) / 0.35);
+  --font-heading: 'Geist', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  /* Console chrome: the dark top bar */
+  --color-chrome: 23 18 35;
+  --color-chrome-raised: 40 33 58;
+  --color-chrome-fg: 236 233 245;
+  --color-chrome-muted: 160 152 184;
+  --font-sans: 'Geist', 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  color-scheme: light;
+}
+
+[data-theme='dark'] {
+  --color-primary: 168 140 230;
+  --color-primary-hover: 188 166 240;
+  --color-primary-active: 196 181 253;
+  --color-primary-soft: 44 33 84;
+  --color-primary-muted: 66 48 128;
+  --color-primary-fg: 255 255 255;
+
+  --color-secondary: 129 140 248;
+  --color-secondary-soft: 36 38 82;
+  --color-secondary-fg: 255 255 255;
+
+  --color-accent: 214 172 110;
+  --color-accent-soft: 64 46 14;
+  --color-accent-fg: 26 20 51;
+
+  --color-bg: 13 12 18;
+  --color-bg-subtle: 18 17 25;
+  --color-surface: 22 21 30;
+  --color-surface-raised: 28 27 38;
+  --color-surface-muted: 30 29 41;
+
+  --color-text: 240 237 252;
+  --color-text-muted: 172 164 201;
+  --color-text-subtle: 122 114 153;
+  --color-text-inverse: 14 11 26;
+
+  --color-border: 42 40 55;
+  --color-border-strong: 60 58 78;
+
+  --color-success: 74 222 128;
+  --color-success-soft: 20 54 38;
+  --color-warning: 251 191 36;
+  --color-warning-soft: 64 46 14;
+  --color-error: 248 113 113;
+  --color-error-soft: 70 26 32;
+  --color-info: 96 165 250;
+  --color-info-soft: 24 42 80;
+
+  --btn-danger-bg: 220 38 38;
+  --btn-secondary-fg: var(--color-primary-active);
+
+  --color-overlay: 0 0 0;
+  --color-chrome: 10 9 15;
+  --color-chrome-raised: 30 28 40;
+
+  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.3), 0 8px 24px -12px rgb(0 0 0 / 0.5);
+  --shadow-pop: 0 12px 40px -8px rgb(0 0 0 / 0.7);
+
+  color-scheme: dark;
+}
