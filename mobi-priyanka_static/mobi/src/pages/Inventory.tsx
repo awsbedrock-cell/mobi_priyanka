@@ -7,8 +7,7 @@
  */
 import { ArrowDown, ArrowUp, Boxes, ChevronDown, ChevronRight, Download, IndianRupee, LayoutGrid, Minus, PackageX, Plus, Search, SlidersHorizontal, Truck, TriangleAlert, X } from 'lucide-react'
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
-import { Link, useNavigate, useParams } from 'react-router-dom'
-import { AddCategoryDialog } from '../components/inventory/AddCategoryDialog'
+import { Link, useParams } from 'react-router-dom'
 import { ProductThumb } from '../components/products/ProductThumb'
 import { Badge } from '../components/ui/Badge'
 import { Button } from '../components/ui/Button'
@@ -86,8 +85,6 @@ function OnHand({ product, onSave }: { product: Product; onSave: (next: number) 
 export default function Inventory() {
   const { products, adjustStock } = useStore()
   const notify = useToast()
-  const navigate = useNavigate()
-  const [addingCategory, setAddingCategory] = useState(false)
   const { slug } = useParams()
   const itemTypes = useItemTypes()
   const tiles = itemTypes.map((t) => ({ ...t, test: (p: Product) => itemTypeOf(p, itemTypes) === t.slug }))
@@ -206,8 +203,7 @@ export default function Inventory() {
                   <div className="mb-3 flex items-center justify-end gap-2">
                     <Link to="/inventory/category/all" className="inline-flex items-center gap-1 text-[12.5px] font-semibold text-primary hover:underline"><LayoutGrid className="h-3.5 w-3.5" />All items ({products.length})</Link>
                   </div>
-                  <CategoryTileGrid onAdd={() => setAddingCategory(true)} />
-                  <AddCategoryDialog open={addingCategory} onClose={() => setAddingCategory(false)} onAdded={(t) => { setAddingCategory(false); notify(`${t.label} category added`); navigate(`/inventory/category/${t.slug}`) }} />
+                  <CategoryTileGrid />
                 </section>
               </>
             )}
