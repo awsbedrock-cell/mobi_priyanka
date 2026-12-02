@@ -57,7 +57,7 @@ const identity: Record<ModuleId, { name: string; verb: string; line: string; use
     notFor: 'Listing products, changing prices or connecting a platform happens in E-commerce Platforms.',
     other: { to: '/ecommerce', label: 'Go to E-commerce Platforms', hint: 'Connect platforms and manage listings' },
     icon: <Activity className="h-5 w-5" />,
-    accent: 'from-sky-50 to-white border-sky-200/70',
+    accent: 'border-sky-500/25',
     chip: 'bg-sky-100 text-sky-800',
   },
   ops: {
@@ -68,7 +68,7 @@ const identity: Record<ModuleId, { name: string; verb: string; line: string; use
     notFor: 'To see overall sales, orders and marketplace performance, open Marketplace Hub.',
     other: { to: '/marketplace', label: 'Go to Marketplace Hub', hint: 'Monitor sales, orders and sync health' },
     icon: <Settings2 className="h-5 w-5" />,
-    accent: 'from-primary-soft/70 to-white border-primary/20',
+    accent: 'border-primary/20',
     chip: 'bg-primary-soft text-primary',
   },
 }
@@ -84,10 +84,10 @@ export function ModuleBanner({ module }: { module: ModuleId }) {
   })
   const toggle = () => { setOpen((v) => { try { localStorage.setItem(`mobi:module-help:${module}`, v ? 'hidden' : 'shown') } catch { /* ignore */ } return !v }) }
   return (
-    <section aria-label={`${m.name} — what this section is for`} className={cn('mb-4 rounded-2xl border bg-gradient-to-r p-4 sm:p-5', m.accent)}>
-      <div className="flex flex-wrap items-start gap-3">
+    <section aria-label={`${m.name} — what this section is for`} className={cn('mb-4 rounded-2xl border bg-surface p-4 sm:p-5', m.accent)}>
+      <div className="grid grid-cols-[auto_minmax(0,1fr)] items-start gap-3 xl:grid-cols-[auto_minmax(0,1fr)_auto]">
         <span className={cn('grid grid-cols-1 h-10 w-10 shrink-0 place-items-center rounded-xl', m.chip)}>{m.icon}</span>
-        <div className="min-w-0 flex-1">
+        <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-2">
             <p className="text-[19px] font-semibold leading-tight sm:text-[21px]">{m.name}</p>
             <span className={cn('rounded-full px-2 py-0.5 text-[11.5px] font-bold uppercase tracking-wide', m.chip)}>{m.verb}</span>
@@ -95,11 +95,11 @@ export function ModuleBanner({ module }: { module: ModuleId }) {
           </div>
           <p className="mt-1 max-w-3xl text-[13.5px] text-text-muted">{m.line}</p>
         </div>
-        <div className="flex min-w-0 max-w-full flex-wrap items-center gap-2">
-          <Link to={m.other.to} title={m.other.hint} className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-border bg-surface px-3 text-[13px] font-semibold hover:border-primary/50">
-            {m.other.label} <ArrowRight className="h-3.5 w-3.5" />
+        <div className="col-span-full flex min-w-0 max-w-full flex-wrap items-center gap-2 xl:col-span-1">
+          <Link to={m.other.to} title={m.other.hint} className="inline-flex min-h-11 max-w-full items-center gap-1.5 rounded-lg border border-border bg-surface px-3 py-2 text-[13px] font-semibold hover:border-primary/50">
+            {m.other.label} <ArrowRight className="h-3.5 w-3.5 shrink-0" />
           </Link>
-          <button type="button" onClick={toggle} className="h-9 rounded-lg px-2 text-[12.5px] font-medium text-text-muted hover:bg-surface-muted" aria-expanded={open}>{open ? 'Hide guide' : 'How it works'}</button>
+          <button type="button" onClick={toggle} className="min-h-11 rounded-lg px-2 text-[12.5px] font-medium text-text-muted hover:bg-surface-muted" aria-expanded={open}>{open ? 'Hide guide' : 'How it works'}</button>
         </div>
       </div>
       {open && (
@@ -127,7 +127,7 @@ const steps: Array<{ n: number; title: string; text: string; to: string; module:
 /** The 5-step product-to-marketplace workflow; the current module's steps are highlighted. */
 export function WorkflowStrip({ current }: { current?: ModuleId }) {
   return (
-    <ol aria-label="Online selling workflow" className="grid grid-cols-1 gap-2 sm:grid-cols-5">
+    <ol aria-label="Online selling workflow" className="grid grid-cols-1 gap-2 sm:grid-cols-[repeat(auto-fit,minmax(120px,1fr))]">
       {steps.map((s) => {
         const here = s.module === current
         return (
